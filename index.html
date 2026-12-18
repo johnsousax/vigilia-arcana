@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Vigília Arcana — Você é o último guardião</title>
-<meta name="claude:search" content="Site de divulgação do jogo Vigília Arcana, uma aventura em pixel art. Mostra a vila, os 20 heróis animados, a Torre dos Monstros, os superchefes do folclore brasileiro e os botões para jogar e baixar. Visual noturno em pixel art, no estilo de um jogo retrô.">
+<meta name="claude:search" content="Site de divulgação do jogo Vigília Arcana, uma aventura em pixel art. Mostra o mapa da vila, os 20 heróis animados, a Torre dos Monstros, os superchefes do folclore brasileiro e os botões para baixar o APK e a versão de Mac. Visual noturno em pixel art, no estilo de um jogo retrô.">
 <meta name="description" content="Vigília Arcana: aventura em pixel art. Proteja a última brasa, escolha entre 20 heróis, enfrente as lendas do Brasil e suba os 100 andares da Torre com até 3 amigos. Grátis.">
 <meta property="og:title" content="Vigília Arcana — Você é o último guardião">
 <meta property="og:description" content="Proteja a última brasa e suba a Torre dos Monstros com seus amigos. Jogue grátis.">
@@ -26,7 +26,7 @@
   --gold:#F5C842;--red:#E8504A;--ember:#FF8A3D;--blue:#3E6FE0;--green:#2FA05A;--purple:#5B2E8F;
   --txt:#EEE8FF;--mut:#A9A0CC;--px:4px;
 }
-*{box-sizing:border-box;margin:0;padding:0}
+*{box-sizing:border-box;margin:0;padding:0;min-width:0}
 html{scroll-behavior:smooth;overflow-x:hidden}
 body{background:var(--bg);color:var(--txt);font-family:"Pixelify Sans",monospace;font-size:18px;line-height:1.55;overflow-x:hidden;-webkit-font-smoothing:none}
 a{color:inherit;text-decoration:none}
@@ -50,42 +50,43 @@ header,main,footer,nav{position:relative;z-index:1}
 .btn.green{--c:var(--green);--l:#9ee5b6;--d:#135c30}
 .btn.dark{--c:#2a2442;--l:#5c5288;--d:#120e22}
 .btn.purple{--c:var(--purple);--l:var(--gold);--d:#2c1347}
+.btn svg{flex:none}
 .btn.off{--c:#24203a;--l:#3d3560;--d:#15112a;color:var(--mut);cursor:default;filter:none;transform:none}
 
 /* ---------- sprites animados ---------- */
-.spr{display:inline-block;background-repeat:no-repeat;width:calc(var(--fw) * var(--s,1px));height:calc(var(--fh) * var(--s,1px));
-  background-size:calc(var(--fw) * var(--n) * var(--s,1px)) calc(var(--fh) * var(--s,1px));animation:play var(--d,1s) steps(var(--n)) infinite}
-@keyframes play{to{background-position-x:calc(var(--fw) * var(--n) * var(--s,1px) * -1)}}
+.spr{display:block;height:auto;max-width:100%;image-rendering:pixelated;image-rendering:crisp-edges}
 .ico{display:inline-block;width:48px;height:48px;background:url(img/sp/icones.png) no-repeat;background-size:768px 288px}
 
 /* ---------- nav ---------- */
 nav{position:fixed;top:10px;left:50%;transform:translateX(-50%);z-index:60;width:min(1140px,calc(100% - 20px));display:flex;align-items:center;justify-content:space-between;
   padding:8px 8px 8px 12px;background:rgba(13,11,20,.88);border:3px solid var(--edge);box-shadow:inset 0 0 0 3px var(--dark)}
-.brand{display:flex;align-items:center;gap:10px;font-family:Silkscreen;font-size:16px}
+.brand{display:flex;align-items:center;gap:10px;font-family:Silkscreen,monospace;font-size:16px}
 .brand img{width:38px;height:38px}
 .brand b{color:var(--gold)}.brand i{color:var(--red);font-style:normal}
-.links{display:flex;gap:20px;font-family:Silkscreen;font-size:12px;text-transform:uppercase;color:var(--mut)}
+.links{display:flex;gap:20px;font-family:Silkscreen,monospace;font-size:12px;text-transform:uppercase;color:var(--mut)}
 .links a:hover{color:var(--gold)}
 nav .btn{padding:9px 16px;font-size:12px}
 
 /* ---------- topo: noite com fogueira ---------- */
 .hero{min-height:100vh;display:flex;flex-direction:column;justify-content:flex-end;position:relative;overflow:hidden}
 .hero-top{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:110px 20px 20px}
-.recorde{position:absolute;top:84px;left:24px;font-family:Silkscreen;font-size:13px;color:var(--mut)}
-.gemas{position:absolute;top:84px;right:24px;font-family:Silkscreen;font-size:13px;text-align:right}
+.recorde{position:absolute;top:84px;left:24px;font-family:Silkscreen,monospace;font-size:13px;color:var(--mut)}
+.gemas{position:absolute;top:84px;right:24px;font-family:Silkscreen,monospace;font-size:13px;text-align:right}
 .gemas b{color:#7fd3ff;display:block}.gemas i{color:var(--ember);font-style:normal}
-.logo{font-family:Silkscreen;font-weight:700;line-height:.92;font-size:clamp(56px,12vw,150px);letter-spacing:.02em}
+.logo{font-family:Silkscreen,monospace;font-weight:700;line-height:.92;font-size:clamp(56px,12vw,150px);letter-spacing:.02em}
 .logo .a{color:var(--gold);display:block;text-shadow:0 6px 0 #8a6a12,0 12px 0 #000}
 .logo .b{color:var(--red);display:block;text-shadow:0 6px 0 #7a1f1b,0 12px 0 #000}
-.tagline{font-family:Silkscreen;color:var(--mut);margin:26px 0 26px;font-size:clamp(12px,1.8vw,18px)}
+.tagline{font-family:Silkscreen,monospace;color:var(--mut);margin:26px 0 26px;font-size:clamp(12px,1.8vw,18px)}
 .menu{display:grid;gap:12px;width:min(560px,100%)}
 .menu .row{display:grid;grid-template-columns:1fr 1fr 1fr;gap:12px}
+.menu .row.two{grid-template-columns:1fr 1fr}
 .menu .btn{width:100%}
 .ground{position:relative;overflow:hidden;height:220px;background:url(img/sp/grama.png) repeat-x;background-size:96px 96px;background-position:0 60px;image-rendering:pixelated}
 .ground::before{content:"";position:absolute;inset:0;background:linear-gradient(180deg,var(--bg) 0,rgba(13,11,20,.55) 60px,rgba(13,11,20,.35) 100%)}
 .ground::after{content:"";position:absolute;inset:0;background:radial-gradient(ellipse 380px 160px at 50% 70%,rgba(255,138,61,.35),transparent 70%);animation:glow 1.6s steps(3) infinite}
 .scene{position:absolute;inset:0;z-index:2}
 .scene > *{position:absolute;bottom:40px}
+.scene .spr{width:var(--w,160px)}
 .fogo{left:50%;transform:translateX(-50%);bottom:46px;width:120px;height:120px}
 .fogo canvas{width:120px;height:120px}
 @keyframes glow{50%{opacity:.75}}
@@ -93,37 +94,30 @@ nav .btn{padding:9px 16px;font-size:12px}
 /* ---------- história ---------- */
 .story{padding:90px 0 70px;text-align:center}
 .story .box{max-width:860px;margin:0 auto}
-.story p{font-family:Silkscreen;font-size:clamp(15px,2.3vw,24px);line-height:1.9;min-height:6em}
+.story p{font-family:Silkscreen,monospace;font-size:clamp(15px,2.3vw,24px);line-height:1.9;min-height:6em}
 .story em{font-style:normal;color:var(--gold)}
 .cursor{display:inline-block;width:.6em;height:1em;background:var(--gold);vertical-align:-2px;animation:blink .8s steps(2) infinite}
 @keyframes blink{50%{opacity:0}}
 
 /* ---------- seções ---------- */
 section{padding:90px 0}
-.kick{font-family:Silkscreen;font-size:13px;color:var(--ember);letter-spacing:.1em}
-h2{font-family:Silkscreen;font-size:clamp(28px,4.6vw,50px);line-height:1.05;margin:8px 0 14px;text-shadow:0 4px 0 #000;text-transform:uppercase}
+.kick{font-family:Silkscreen,monospace;font-size:13px;color:var(--ember);letter-spacing:.1em}
+h2{overflow-wrap:break-word;font-family:Silkscreen,monospace;font-size:clamp(24px,4.6vw,50px);line-height:1.05;margin:8px 0 14px;text-shadow:0 4px 0 #000;text-transform:uppercase}
 h2 span{color:var(--gold)}
 .sub{color:var(--mut);max-width:620px;font-size:19px}
 .center{text-align:center}.center .sub{margin:0 auto}
 
 /* faixa de título estilo banner do jogo */
-.banner{display:inline-block;font-family:Silkscreen;font-size:13px;color:var(--gold);background:rgba(0,0,0,.55);padding:6px 14px;border-top:2px solid rgba(245,200,66,.4);border-bottom:2px solid rgba(245,200,66,.4)}
+.banner{display:inline-block;font-family:Silkscreen,monospace;font-size:13px;color:var(--gold);background:rgba(0,0,0,.55);padding:6px 14px;border-top:2px solid rgba(245,200,66,.4);border-bottom:2px solid rgba(245,200,66,.4)}
 
-/* ---------- vila (diorama) ---------- */
-.vila-wrap{margin-top:40px;overflow-x:auto;-webkit-overflow-scrolling:touch;border:4px solid var(--edge);box-shadow:inset 0 0 0 4px var(--dark),0 10px 0 #000}
-.vila{position:relative;width:1140px;height:560px;background:url(img/sp/grama.png);background-size:96px 96px;image-rendering:pixelated}
-.vila .path{position:absolute;background:url(img/sp/pedra.png);background-size:72px 72px;image-rendering:pixelated;opacity:.95}
-.prop{position:absolute;image-rendering:pixelated;transition:transform .15s;cursor:default}
-.prop img{display:block;width:100%;height:auto}
-.prop[data-n]:hover{transform:translateY(-4px)}
-.prop[data-n]::after{content:attr(data-n);position:absolute;left:50%;bottom:calc(100% + 4px);transform:translateX(-50%);white-space:nowrap;
-  font-family:Silkscreen;font-size:12px;color:var(--gold);background:rgba(0,0,0,.8);padding:4px 10px;border:2px solid rgba(245,200,66,.5);opacity:0;transition:opacity .15s;pointer-events:none;z-index:5}
-.prop[data-n]:hover::after,.prop[data-n].show::after{opacity:1}
-.vila .walker{position:absolute;bottom:0}
+/* ---------- vila (mapa inteiro, direto do jogo) ---------- */
+.mapa{display:block;margin-top:36px;border:4px solid var(--edge);box-shadow:inset 0 0 0 4px var(--dark),0 10px 0 #000;background:#1c3b1a;position:relative}
+.mapa img{display:block;width:100%;height:auto;image-rendering:auto}
+.mapa .zoom{position:absolute;right:10px;bottom:10px;font-family:Silkscreen,monospace;font-size:11px;background:rgba(0,0,0,.75);color:var(--gold);padding:6px 10px;border:2px solid rgba(245,200,66,.5)}
 .vila-tip{margin-top:12px;font-size:15px;color:var(--mut)}
 .vila-info{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-top:22px}
 .vila-info .panel{padding:18px}
-.vila-info h4{font-family:Silkscreen;font-size:14px;color:var(--gold);margin-bottom:4px}
+.vila-info h4{font-family:Silkscreen,monospace;font-size:14px;color:var(--gold);margin-bottom:4px}
 .vila-info p{font-size:16px;color:var(--mut)}
 
 /* ---------- heróis (seletor como no jogo) ---------- */
@@ -132,21 +126,21 @@ h2 span{color:var(--gold)}
 .stage::before{content:"";position:absolute;left:50%;top:42%;width:340px;height:340px;transform:translate(-50%,-50%);border-radius:50%;background:radial-gradient(circle,var(--orb,#ff6b35) 0,transparent 65%);opacity:.35}
 .stage .floor{position:absolute;left:0;right:0;bottom:0;height:120px;background:url(img/sp/tijolo.png);background-size:64px 64px;image-rendering:pixelated;opacity:.6}
 .stage .floor::before{content:"";position:absolute;inset:0;background:linear-gradient(var(--panel),transparent 70%)}
-#bigHero{position:relative;z-index:2;--s:1.7px;cursor:pointer;margin-bottom:6px}
+#bigHero{position:relative;z-index:2;width:min(380px,86%);cursor:pointer;margin:0 auto 6px}
 .hname{position:relative;z-index:2;text-align:center}
-.hname .n{font-family:Silkscreen;font-size:24px;color:var(--orbtxt,var(--gold))}
+.hname .n{font-family:Silkscreen,monospace;font-size:24px;color:var(--orbtxt,var(--gold))}
 .hname .ti{font-size:17px;color:var(--mut)}
 .hstats{position:relative;z-index:2;display:flex;gap:10px;flex-wrap:wrap;justify-content:center;margin-top:12px}
-.tag{font-family:Silkscreen;font-size:11px;padding:5px 10px;background:var(--dark);border:2px solid var(--edge);color:var(--txt);text-transform:uppercase;display:inline-flex;align-items:center;gap:6px}
+.tag{font-family:Silkscreen,monospace;font-size:11px;padding:5px 10px;background:var(--dark);border:2px solid var(--edge);color:var(--txt);text-transform:uppercase;display:inline-flex;align-items:center;gap:6px}
 .tag .ico{width:22px;height:22px;background-size:352px 132px}
-.hint{position:absolute;top:16px;left:0;right:0;text-align:center;z-index:2;font-family:Silkscreen;font-size:11px;color:var(--mut)}
+.hint{position:absolute;top:16px;left:0;right:0;text-align:center;z-index:2;font-family:Silkscreen,monospace;font-size:11px;color:var(--mut)}
 .grid20{display:grid;grid-template-columns:repeat(5,1fr);gap:10px;align-content:start}
 .hb{position:relative;aspect-ratio:1;background:var(--dark);border:3px solid var(--edge);cursor:pointer;overflow:hidden;padding:0}
 .hb:hover{border-color:var(--mut)}
 .hb.on{border-color:var(--gold);box-shadow:0 0 0 3px rgba(245,200,66,.25)}
-.hb i{position:absolute;inset:0;background-repeat:no-repeat;background-size:auto 150%;background-position:0 12%;image-rendering:pixelated}
-.hb b{position:absolute;left:0;right:0;bottom:0;font-family:Silkscreen;font-weight:400;font-size:9px;background:rgba(0,0,0,.7);color:var(--txt);padding:2px 0;text-align:center}
-.hb.lock i{filter:grayscale(.2) brightness(.85)}
+.hb canvas{position:absolute;left:0;top:0;width:100%;height:100%;image-rendering:pixelated}
+.hb b{position:absolute;left:0;right:0;bottom:0;font-family:Silkscreen,monospace;font-weight:400;font-size:9px;background:rgba(0,0,0,.7);color:var(--txt);padding:2px 0;text-align:center}
+.hb.lock canvas{filter:brightness(.8)}
 .legend{margin-top:14px;font-size:15px;color:var(--mut)}
 .legend b{color:var(--gold);font-weight:500}
 
@@ -155,13 +149,13 @@ h2 span{color:var(--gold)}
 .tgrid{display:grid;grid-template-columns:330px 1fr;gap:50px;align-items:center;margin-top:30px}
 .tower{position:relative;height:640px;display:flex;align-items:flex-end;justify-content:center}
 .tower img{width:280px;height:600px;position:relative;z-index:2}
-.tower .fl{position:absolute;top:10px;right:-6px;z-index:3;font-family:Silkscreen;text-align:center;background:var(--dark);border:3px solid var(--gold);padding:8px 12px}
+.tower .fl{position:absolute;top:10px;right:-6px;z-index:3;font-family:Silkscreen,monospace;text-align:center;background:var(--dark);border:3px solid var(--gold);padding:8px 12px}
 .tower .fl b{display:block;font-size:40px;color:var(--gold);line-height:1}
 .tower .fl small{font-size:11px;color:var(--mut)}
 .tower .bats{position:absolute;inset:0;z-index:3;pointer-events:none}
 .tcards{display:grid;grid-template-columns:1fr 1fr;gap:14px}
 .tcards .panel{padding:20px;display:flex;gap:14px;align-items:flex-start}
-.tcards h4{font-family:Silkscreen;font-size:16px;color:var(--gold)}
+.tcards h4{font-family:Silkscreen,monospace;font-size:16px;color:var(--gold)}
 .tcards p{font-size:16px;color:var(--mut)}
 .curses{margin-top:18px;display:flex;flex-wrap:wrap;gap:8px}
 .curses .tag{border-color:#6b2a33;background:#1e0c12;color:#ffb3ad}
@@ -171,9 +165,9 @@ h2 span{color:var(--gold)}
 .boss{padding:0;overflow:hidden;display:flex;flex-direction:column}
 .boss .arena{height:200px;display:flex;align-items:flex-end;justify-content:center;padding-bottom:18px;background:url(img/sp/lava.png);background-size:72px 72px;image-rendering:pixelated;position:relative}
 .boss .arena::before{content:"";position:absolute;inset:0;background:linear-gradient(180deg,var(--panel) 0,rgba(26,21,48,.55) 55%,rgba(26,21,48,.2))}
-.boss .arena .spr{position:relative;z-index:1}
+.boss .arena .spr{position:relative;z-index:1;width:var(--w,150px)}
 .boss .info{padding:18px 20px 22px}
-.boss h4{font-family:Silkscreen;font-size:18px;color:var(--ember)}
+.boss h4{font-family:Silkscreen,monospace;font-size:18px;color:var(--ember)}
 .boss .s{font-size:14px;color:var(--gold);margin:2px 0 8px}
 .boss p{font-size:16px;color:var(--mut)}
 .boss.final{grid-column:1/-1;flex-direction:row}
@@ -185,26 +179,26 @@ h2 span{color:var(--gold)}
 .powers{display:grid;grid-template-columns:repeat(7,1fr);gap:12px;margin-top:36px}
 .pw{text-align:center;padding:18px 8px}
 .pw .ico{width:64px;height:64px;background-size:1024px 384px;margin-bottom:8px}
-.pw b{display:block;font-family:Silkscreen;font-weight:400;font-size:12px;line-height:1.3}
+.pw b{display:block;font-family:Silkscreen,monospace;font-weight:400;font-size:12px;line-height:1.3}
 
 /* ---------- amigos ---------- */
 .coop{display:grid;grid-template-columns:1fr 1fr;gap:30px;align-items:center;padding:40px;background:radial-gradient(ellipse at 0 0,rgba(62,111,224,.25),transparent 60%),var(--panel)}
 .code{display:flex;gap:10px;margin:22px 0}
-.code span{width:62px;height:74px;display:grid;place-items:center;font-family:Silkscreen;font-size:36px;color:var(--gold);background:var(--dark);border:3px solid #a9c2ff;box-shadow:inset 0 -5px 0 #1d3a86}
-.party{display:flex;justify-content:center;align-items:flex-end;gap:0;position:relative;padding-bottom:24px}
+.code span{width:62px;height:74px;display:grid;place-items:center;font-family:Silkscreen,monospace;font-size:36px;color:var(--gold);background:var(--dark);border:3px solid #a9c2ff;box-shadow:inset 0 -5px 0 #1d3a86}
+.party{display:flex;justify-content:center;align-items:flex-end;gap:0;position:relative;padding-bottom:24px;overflow:hidden}
 .party::after{content:"";position:absolute;left:5%;right:5%;bottom:10px;height:44px;background:url(img/sp/grama.png);background-size:48px;image-rendering:pixelated;z-index:0;opacity:.8}
-.party .spr{position:relative;z-index:1;margin:0 -26px;--s:.85px}
+.party .spr{position:relative;z-index:1;width:25%;max-width:190px;margin:0 -4%}
 .steps{display:grid;gap:10px;margin-top:6px}
 .steps div{display:flex;gap:12px;align-items:center;font-size:17px}
-.steps div b{font-family:Silkscreen;min-width:34px;height:34px;display:grid;place-items:center;background:var(--blue);border:2px solid #a9c2ff;font-size:14px}
+.steps div b{font-family:Silkscreen,monospace;min-width:34px;height:34px;display:grid;place-items:center;background:var(--blue);border:2px solid #a9c2ff;font-size:14px}
 
 /* ---------- download ---------- */
-.plats{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:40px;text-align:left}
+.plats{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin-top:40px;text-align:left;max-width:860px;margin-left:auto;margin-right:auto}
 .plat{display:flex;flex-direction:column}
 .plat.hot{border-color:var(--gold)}
 .plat .top{display:flex;align-items:center;gap:12px;margin-bottom:12px}
 .plat .top .ico{width:56px;height:56px;background-size:896px 336px}
-.plat h3{font-family:Silkscreen;font-size:22px}
+.plat h3{font-family:Silkscreen,monospace;font-size:22px}
 .plat .sz{font-size:15px;color:var(--mut)}
 .plat p{font-size:17px;color:#d4cdee;margin-bottom:18px;flex:1}
 .plat .btn{width:100%}
@@ -213,7 +207,7 @@ h2 span{color:var(--gold)}
 
 /* ---------- faq ---------- */
 details{margin-top:12px;padding:16px 20px}
-summary{cursor:pointer;font-family:Silkscreen;font-size:15px;list-style:none;display:flex;justify-content:space-between;gap:18px;text-transform:uppercase}
+summary{cursor:pointer;font-family:Silkscreen,monospace;font-size:15px;list-style:none;display:flex;justify-content:space-between;gap:18px;text-transform:uppercase}
 summary::-webkit-details-marker{display:none}
 summary::after{content:"▼";color:var(--gold);font-size:12px}
 details[open] summary::after{content:"▲"}
@@ -241,17 +235,18 @@ footer .credit a{color:var(--gold)}
 }
 @media(max-width:600px){
   body{font-size:17px}
-  .menu .row{grid-template-columns:1fr}
+  .menu .row:not(.two){grid-template-columns:1fr}
+  .menu .row.two .btn{padding:12px 8px;font-size:13px}
   .grid20{grid-template-columns:repeat(4,1fr)}
   .bosses,.tcards{grid-template-columns:1fr}
   .powers{grid-template-columns:repeat(3,1fr)}
   .coop{padding:24px 18px}
   .stage{min-height:440px}
-  #bigHero{--s:1.35px}
-  .party .spr{--s:.6px;margin:0 -20px}
   .code span{width:52px;height:64px;font-size:30px}
   section{padding:70px 0}
   .scene .side{display:none}
+  .scene .spr{width:120px!important}
+  .fogo{width:96px;height:96px}.fogo canvas{width:96px;height:96px}
 }
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.reveal{opacity:1;transform:none}}
 </style>
@@ -262,7 +257,7 @@ footer .credit a{color:var(--gold)}
 <nav class="notch" style="--px:3px">
   <a href="#" class="brand"><img src="img/icon.png" alt=""><span><b>VIGÍLIA</b> <i>ARCANA</i></span></a>
   <div class="links"><a href="#vila">Vila</a><a href="#herois">Heróis</a><a href="#torre">Torre</a><a href="#lendas">Lendas</a><a href="#amigos">Amigos</a><a href="#baixar">Baixar</a></div>
-  <a href="/jogar" class="btn notch" style="--px:3px">Jogar</a>
+  <a href="#baixar" class="btn green notch" style="--px:3px">Baixar</a>
 </nav>
 
 <!-- ======= TOPO: igual à tela inicial do jogo ======= -->
@@ -273,11 +268,14 @@ footer .credit a{color:var(--gold)}
     <h1 class="logo"><span class="a">Vigília</span><span class="b">Arcana</span></h1>
     <div class="tagline">Um mundo para explorar. Uma brasa para guardar.</div>
     <div class="menu">
-      <a href="/jogar" class="btn notch">▶ Jogar agora</a>
+      <div class="row two">
+        <a href="/downloads/Vigilia-Arcana-4.7.2.apk" class="btn green notch" download><svg viewBox="0 0 8 8" width="14" height="14" fill="currentColor" style="shape-rendering:crispEdges" aria-hidden="true"><path d="M3 0h2v4h2v1H6v1H5v1H3V6H2V5H1V4h2z"/><path d="M0 7h8v1H0z"/></svg>Baixar APK</a>
+        <a href="/downloads/Vigilia-Arcana-Mac-4.7.2.zip" class="btn blue notch" download><svg viewBox="0 0 8 8" width="14" height="14" fill="currentColor" style="shape-rendering:crispEdges" aria-hidden="true"><path d="M3 0h2v4h2v1H6v1H5v1H3V6H2V5H1V4h2z"/><path d="M0 7h8v1H0z"/></svg>Baixar para Mac</a>
+      </div>
       <div class="row">
-        <a href="#amigos" class="btn blue notch">Amigos</a>
+        <a href="#vila" class="btn dark notch">A Vila</a>
         <a href="#herois" class="btn dark notch">Heróis</a>
-        <a href="#baixar" class="btn dark notch">Baixar</a>
+        <a href="#torre" class="btn dark notch">A Torre</a>
       </div>
       <a href="#lendas" class="btn purple notch">Lendas do Brasil</a>
     </div>
@@ -301,8 +299,8 @@ footer .credit a{color:var(--gold)}
     <div class="kick">▸ LUGAR SEGURO</div>
     <h2>A Vila da <span>Brasa</span></h2>
     <p class="sub">Entre uma noite e outra, a vila é sua casa. Fale com os moradores, troque de roupa, compre poções e prepare a próxima subida.</p>
-    <div class="vila-wrap"><div class="vila" id="vilaMap"></div></div>
-    <div class="vila-tip">Passe o mouse (ou toque) nas casas para ver o que tem em cada uma. No celular, arraste para o lado.</div>
+    <a class="mapa notch" href="/img/vila-mapa-hd.webp" target="_blank" rel="noopener"><img src="/img/vila-mapa.webp" alt="Mapa completo da Vila da Brasa, com a Torre dos Monstros ao norte, a praça com a fogueira no centro, as lojas em volta, o lago a leste e as matas e ruínas nos cantos" width="1520" height="1140" loading="lazy"><span class="zoom">⤢ Ver em tela cheia</span></a>
+    <div class="vila-tip">O mapa inteiro da vila, do jeito que está no jogo: a Torre dos Monstros ao norte, a praça da fogueira no centro, as lojas em volta, o lago e as matas para explorar.</div>
     <div class="vila-info">
       <div class="panel notch"><h4>Casa dos Heróis</h4><p>Troque de herói e libere os novos.</p></div>
       <div class="panel notch"><h4>Ferreiro</h4><p>Armas e equipamentos para o seu guardião.</p></div>
@@ -409,28 +407,23 @@ footer .credit a{color:var(--gold)}
 <!-- ======= BAIXAR ======= -->
 <section id="baixar">
   <div class="wrap center">
-    <div class="kick">▸ JOGAR E BAIXAR</div>
-    <h2>Escolha onde <span>jogar</span></h2>
-    <p class="sub">É grátis. Jogue direto no navegador ou instale no seu aparelho.</p>
+    <div class="kick">▸ BAIXAR</div>
+    <h2>Baixe e <span>jogue grátis</span></h2>
+    <p class="sub">Escolha o seu aparelho, baixe o arquivo e entre na vigília.</p>
     <div class="plats">
       <div class="panel notch plat hot">
-        <div class="top"><span class="ico" style="background-position:-840px -112px"></span><div><h3>Navegador</h3><div class="sz">Celular ou computador</div></div></div>
-        <p>Abre na hora, sem instalar nada. No celular, vire a tela na horizontal.</p>
-        <a href="/jogar" class="btn notch">▶ Jogar agora</a>
-        <div class="how">Funciona no Chrome, Safari e Edge, inclusive no iPhone.</div>
+        <div class="top"><span class="ico" style="background-position:0 -112px"></span><div><h3>Android</h3><div class="sz">Android 7.0 ou superior · APK · 12 MB</div></div></div>
+        <p>Baixe o arquivo, abra e toque em Instalar. O jogo abre deitado, em tela cheia.</p>
+        <a href="/downloads/Vigilia-Arcana-4.7.2.apk" class="btn green notch" download><svg viewBox="0 0 8 8" width="14" height="14" fill="currentColor" style="shape-rendering:crispEdges" aria-hidden="true"><path d="M3 0h2v4h2v1H6v1H5v1H3V6H2V5H1V4h2z"/><path d="M0 7h8v1H0z"/></svg>Baixar APK</a>
+        <div class="how">Na primeira vez, permita <b>instalar apps desta fonte</b> para o navegador.</div>
       </div>
       <div class="panel notch plat">
         <div class="top"><span class="ico" style="background-position:-840px -56px"></span><div><h3>Mac</h3><div class="sz">macOS 11 ou superior · 12 MB</div></div></div>
         <p>Baixe, abra o .zip e arraste o Vigília Arcana para a pasta Aplicativos.</p>
-        <a href="/downloads/Vigilia-Arcana-Mac-4.7.2.zip" class="btn blue notch" download>Baixar para Mac</a>
+        <a href="/downloads/Vigilia-Arcana-Mac-4.7.2.zip" class="btn blue notch" download><svg viewBox="0 0 8 8" width="14" height="14" fill="currentColor" style="shape-rendering:crispEdges" aria-hidden="true"><path d="M3 0h2v4h2v1H6v1H5v1H3V6H2V5H1V4h2z"/><path d="M0 7h8v1H0z"/></svg>Baixar para Mac</a>
         <div class="how">Na primeira vez: <b>botão direito no app → Abrir → Abrir</b>.</div>
       </div>
-      <div class="panel notch plat">
-        <div class="top"><span class="ico" style="background-position:0 -112px"></span><div><h3>Android</h3><div class="sz">Android 7.0 ou superior · APK</div></div></div>
-        <p>Baixe o arquivo, permita a instalação pelo navegador e toque em Instalar.</p>
-        <a id="apk" href="/downloads/vigilia-arcana.apk" class="btn green notch" download>Baixar APK</a>
-        <div class="how" id="apkhow">Enquanto isso, jogue pelo navegador do celular.</div>
-      </div>
+
     </div>
   </div>
 </section>
@@ -439,8 +432,9 @@ footer .credit a{color:var(--gold)}
 <section id="faq" style="padding-top:10px">
   <div class="wrap" style="max-width:820px">
     <div class="center"><div class="kick">▸ DÚVIDAS</div><h2>Perguntas <span>frequentes</span></h2></div>
+    <details class="panel notch"><summary>O Android disse que o app é de fonte desconhecida</summary><p>O aviso aparece para todo app instalado fora da Play Store. Permita a instalação pelo navegador e toque em Instalar. Só precisa fazer isso uma vez.</p></details>
     <details class="panel notch"><summary>O jogo é grátis?</summary><p>Sim. Os 3 primeiros heróis já são seus, e os outros você libera jogando.</p></details>
-    <details class="panel notch"><summary>Funciona no iPhone?</summary><p>Funciona pelo navegador. Abra o site no Safari, toque em Jogar agora e vire o celular na horizontal.</p></details>
+    <details class="panel notch"><summary>Funciona no iPhone?</summary><p>Ainda não. Por enquanto o Vigília Arcana tem versão para Android e para Mac.</p></details>
     <details class="panel notch"><summary>Como jogo com meus amigos?</summary><p>Na vila, vá até a placa AMIGOS e crie uma sala. Passe o código de 4 letras para até 3 amigos. Quando quem criou a sala entrar na Torre, todos vão junto.</p></details>
     <details class="panel notch"><summary>Quais são os controles?</summary><p>O tiro é automático. No computador, use G ou o botão direito do mouse para o poder do herói e F para o especial. No celular, os botões ficam na tela.</p></details>
     <details class="panel notch"><summary>O Mac diz que não pode abrir o app</summary><p>Isso acontece com apps baixados fora da App Store. Clique com o botão direito no Vigília Arcana, escolha Abrir e confirme. Só precisa fazer uma vez.</p></details>
@@ -472,7 +466,17 @@ const H=[
 // ícones do jogo (grade 16x6, célula 80px na arte original)
 const MAG={fogo:['Bola de Fogo',7,0],gelo:['Nova de Gelo',8,0],raio:['Relâmpago em Cadeia',9,0],meteoro:['Chuva de Meteoros',10,0],escudo:['Escudo Arcano',11,0],laminas:['Lâminas Orbitais',12,0],dreno:['Drenar Vida',13,0]};
 const icoPos=(c,r,sz)=>`-${c*sz}px -${r*sz}px`;
-function sprite(el,img,fw,fh,n,dur,s){el.classList.add('spr');el.style.backgroundImage=`url(${img})`;el.style.setProperty('--fw',fw);el.style.setProperty('--fh',fh);el.style.setProperty('--n',n);el.style.setProperty('--d',dur+'s');if(s)el.style.setProperty('--s',s+'px');return el}
+// motor de sprites: cada sprite é um <canvas> do tamanho de 1 quadro; desenha sempre o quadro inteiro
+const SPR=[],IMGS={};
+function loadImg(src){return IMGS[src]||(IMGS[src]=new Promise(r=>{const i=new Image();i.onload=()=>r(i);i.onerror=()=>r(null);i.src=src}))}
+const vio=new IntersectionObserver(es=>es.forEach(e=>{if(e.target._o)e.target._o.vis=e.isIntersecting}),{rootMargin:'200px'});
+function setSheet(o,src,n,dur,onEnd){o.src=src;o.n=n;o.dur=dur;o.t0=performance.now();o.onEnd=onEnd||null;o.f=-1;o.img=null;loadImg(src).then(i=>{if(o.src===src){o.img=i;o.f=-1;draw(o,0)}})}
+function draw(o,k){if(!o.img)return;o.x.clearRect(0,0,o.fw,o.fh);o.x.drawImage(o.img,k*o.fw,0,o.fw,o.fh,0,0,o.fw,o.fh);o.f=k}
+function spr(src,fw,fh,n,dur,w,cls){const c=mk('canvas','spr'+(cls?' '+cls:''));c.width=fw;c.height=fh;if(w)c.style.setProperty('--w',w+'px'),c.style.width=w+'px';
+ const o={c,x:c.getContext('2d'),fw,fh,vis:true};o.x.imageSmoothingEnabled=false;c._o=o;setSheet(o,src,n,dur);SPR.push(o);vio.observe(c);return c}
+function thumb(src,fw,fh){const c=mk('canvas');c.width=fw;c.height=fh;const x=c.getContext('2d');x.imageSmoothingEnabled=false;loadImg(src).then(i=>{if(i)x.drawImage(i,0,0,fw,fh,0,0,fw,fh)});return c}
+(function loop(now){for(const o of SPR){if(!o.vis||!o.img)continue;let k=Math.floor((now-o.t0)/(o.dur*1000)*o.n);
+  if(o.onEnd&&k>=o.n){const cb=o.onEnd;o.onEnd=null;cb();continue}k=still?0:k%o.n;if(k!==o.f)draw(o,k)}requestAnimationFrame(loop)})(performance.now());
 const mk=(t,c)=>{const e=document.createElement(t);if(c)e.className=c;return e};
 
 // ---- céu em pixels
@@ -495,7 +499,7 @@ frame();if(!still)setInterval(frame,140);return cv}
  const place=(img,x,b,w,side)=>{const i=mk('img','prop'+(side?' side':''));i.src=P+'cena/'+img+'.png';i.style.left=x;i.style.bottom=b+'px';i.style.width=w+'px';i.alt='';sc.appendChild(i)};
  place('pinho','2%',44,150,1);place('tree','10%',40,150,1);place('poste','22%',44,46,1);place('magica','78%',40,150,1);place('pinho','90%',44,140,1);place('flamula','72%',44,46,1);
  const hs=[['geada',-360],['brasa',-215],['folha',55]];
- hs.forEach(([k,dx])=>{const s=sprite(mk('div'),P+'herois/'+k+'.png',224,224,8,1.1,.72);s.style.left=`calc(50% + ${dx}px)`;s.style.bottom='34px';if(dx>0)s.style.transform='scaleX(-1)';sc.appendChild(s)});
+ hs.forEach(([k,dx])=>{const s=spr(P+'herois/'+k+'.png',224,224,8,1.1,160);if(k==='geada')s.classList.add('side');s.style.left=`calc(50% + ${dx}px)`;s.style.bottom='34px';if(dx>0)s.style.transform='scaleX(-1)';sc.appendChild(s)});
 })();
 
 // ---- história digitada
@@ -504,36 +508,17 @@ frame();if(!still)setInterval(frame,140);return cv}
  let started=false;new IntersectionObserver(e=>{if(e[0].isIntersecting&&!started){started=true;let i=0;const plain=full;const t=setInterval(()=>{
   if(plain[i]==='<'){i=plain.indexOf('>',i)+1}else i++;el.innerHTML=plain.slice(0,i)+(i<plain.length?'<span class="cursor"></span>':'');if(i>=plain.length)clearInterval(t)},38)}},{threshold:.5}).observe(el)})();
 
-// ---- vila (diorama montado com as casas do jogo)
-(()=>{const v=document.getElementById('vilaMap');
- const path=(l,t,w,h)=>{const p=mk('div','path');Object.assign(p.style,{left:l+'px',top:t+'px',width:w+'px',height:h+'px'});v.appendChild(p)};
- path(0,330,1140,72);path(534,60,72,500);
- const pr=(k,x,y,w,n)=>{const d=mk('div','prop');d.style.left=x+'px';d.style.top=y+'px';d.style.width=w+'px';if(n)d.dataset.n=n;const i=mk('img');i.src=P+'cena/'+k+'.png';i.alt=n||'';i.loading='lazy';d.appendChild(i);v.appendChild(d);
-   d.addEventListener('touchstart',()=>{v.querySelectorAll('.show').forEach(e=>e.classList.remove('show'));d.classList.add('show')},{passive:true});return d};
- pr('pinho',10,10,110);pr('tree',1010,20,120);pr('pinho',1040,380,100);pr('magica',20,400,120);
- pr('atelie',120,40,270,'Casa dos Heróis');pr('ferreiro',740,60,220,'Ferreiro');
- pr('alquimista',140,420,220,'Alquimista · Poções');pr('alfaiate',760,416,220,'Alfaiate · Roupas');
- pr('fonte',490,170,160,'Fonte da Fênix');pr('sabia',380,410,190,'Casa da Sábia');
- pr('mural',650,230,90,'Mural de Missões');pr('placa',420,250,54,'Placa AMIGOS');pr('feira',980,250,90,'Feira');
- pr('poco',30,250,80,'Poço');pr('florida',380,90,90);pr('estatua',680,110,60);pr('poste',470,240,36);pr('poste',650,330,36);
- pr('banco',300,290,60);pr('barris',710,320,50);pr('bau',940,170,48,'Baú');pr('moita',260,200,60);pr('baga',980,120,56);pr('cogu',600,530,30);pr('erva',900,350,30);
- // guardião andando
- const g=sprite(mk('div','walker'),P+'herois/brasa.png',224,224,8,1,.36);g.style.top='300px';g.style.left='0px';g.style.zIndex=4;v.appendChild(g);
- if(!still){let x=40,dir=1;setInterval(()=>{x+=dir*3;if(x>1060||x<20){dir*=-1;g.style.transform=dir<0?'scaleX(-1)':''}g.style.left=x+'px'},50)}
-})();
-
 // ---- seletor de heróis
-(()=>{const grid=document.getElementById('grid'),big=document.getElementById('bigHero'),stage=document.getElementById('stage');
+(()=>{const grid=document.getElementById('grid'),big=(()=>{const ph=document.getElementById('bigHero'),c=spr(P+'herois/brasa.png',224,224,8,1.1);c.id='bigHero';ph.replaceWith(c);return c})(),stage=document.getElementById('stage');
  let cur=0,atk=false;
  function show(i){cur=i;const [k,n,t,c,m,noite]=H[i];atk=false;
-  sprite(big,P+'herois/'+k+'.png',224,224,8,1.1);
+  setSheet(big._o,P+'herois/'+k+'.png',8,1.1);
   stage.style.setProperty('--orb',c);document.getElementById('hN').textContent=n;document.getElementById('hN').style.color=c;document.getElementById('hT').textContent=t;
   const mg=MAG[m];document.getElementById('hS').innerHTML=`<span class="tag"><span class="ico" style="background-position:${icoPos(mg[1],mg[2],22)}"></span>${mg[0]}</span><span class="tag">${noite?'Libera na noite '+noite:'Herói inicial'}</span>`;
   grid.querySelectorAll('.hb').forEach((b,j)=>b.classList.toggle('on',j===i));
   new Image().src=P+'herois/'+k+'-atk.png'}
- function attack(){if(atk)return;atk=true;const k=H[cur][0];sprite(big,P+'herois/'+k+'-atk.png',224,224,16,1.1);big.style.animationIterationCount='1';
-  setTimeout(()=>{big.style.animationIterationCount='';show(cur)},1100)}
- H.forEach(([k,n,t,c,m,noite],i)=>{const b=mk('button','hb'+(noite?' lock':''));b.title=n+', '+t;b.innerHTML=`<i style="background-image:url(${P}herois/${k}.png)"></i><b>${noite?'NOITE '+noite:n.split(' ')[0].toUpperCase()}</b>`;b.onclick=()=>{show(i);if(innerWidth<980)stage.scrollIntoView({behavior:'smooth',block:'center'})};grid.appendChild(b)});
+ function attack(){if(atk)return;atk=true;const k=H[cur][0];setSheet(big._o,P+'herois/'+k+'-atk.png',16,1.1,()=>show(cur))}
+ H.forEach(([k,n,t,c,m,noite],i)=>{const b=mk('button','hb'+(noite?' lock':''));b.title=n+', '+t;b.appendChild(thumb(P+'herois/'+k+'.png',224,224));const lb=mk('b');lb.textContent=noite?'NOITE '+noite:n.split(' ')[0].toUpperCase();b.appendChild(lb);b.onclick=()=>{show(i);if(innerWidth<980)stage.scrollIntoView({behavior:'smooth',block:'center'})};grid.appendChild(b)});
  big.onclick=attack;show(0);
  if(!still)setInterval(()=>{if(!atk&&document.visibilityState==='visible'&&Math.random()<.35)attack()},4000);
 })();
@@ -563,27 +548,24 @@ frame();if(!still)setInterval(frame,140);return cv}
  ['corposeco','Corpo-Seco','O morto que a terra não quis','Foi tão ruim em vida que nem a terra quis guardar o corpo dele.',108,106],
  ['anhanga','Anhangá','O cervo fantasma de olhos de fogo','Espírito protetor dos animais, que aparece como um veado branco de olhos de fogo.',128,116]];
  const box=document.getElementById('bosses');
- B.forEach(([k,n,s,l,fw,fh])=>{const d=mk('div','panel notch boss reveal');const a=mk('div','arena');a.appendChild(sprite(mk('div'),P+'chefes/'+k+'.png',fw,fh,8,.9,1.4));const i=mk('div','info');i.innerHTML=`<h4>${n}</h4><div class="s">${s}</div><p>${l}</p>`;d.append(a,i);box.appendChild(d)});
- const f=mk('div','panel notch boss final reveal');const a=mk('div','arena');a.appendChild(sprite(mk('div'),P+'chefes/devorador.png',118,110,8,.9,2));
+ B.forEach(([k,n,s,l,fw,fh])=>{const d=mk('div','panel notch boss reveal');const a=mk('div','arena');a.appendChild(spr(P+'chefes/'+k+'.png',fw,fh,8,.9,Math.round(fw*1.4)));const i=mk('div','info');i.innerHTML=`<h4>${n}</h4><div class="s">${s}</div><p>${l}</p>`;d.append(a,i);box.appendChild(d)});
+ const f=mk('div','panel notch boss final reveal');const a=mk('div','arena');a.appendChild(spr(P+'chefes/devorador.png',118,110,8,.9,236));
  const i=mk('div','info');i.innerHTML=`<div class="kick">▸ O DONO DA TORRE</div><h4>O Devorador</h4><p style="font-size:18px;margin-top:8px">A Sombra em pessoa. Come a luz ao redor e cresce no escuro. Dizem que cada monstro da Torre nasceu de um sonho ruim dele.</p><p style="margin-top:12px;color:var(--gold)">Ele espera no topo. Você vai chegar lá?</p>`;
  f.append(a,i);box.appendChild(f)})();
 
 // ---- grupo de amigos
-(()=>{const p=document.getElementById('party');[['brasa',0],['geada',1],['folha',0],['trovao',1]].forEach(([k,flip])=>{const s=sprite(mk('div'),P+'herois/'+k+'.png',224,224,8,1+Math.random()*.3);if(flip)s.style.transform='scaleX(-1)';p.appendChild(s)});
+(()=>{const p=document.getElementById('party');[['brasa',0],['geada',1],['folha',0],['trovao',1]].forEach(([k,flip])=>{const s=spr(P+'herois/'+k+'.png',224,224,8,1+Math.random()*.3);if(flip)s.style.transform='scaleX(-1)';p.appendChild(s)});
  const L='ABCDEFGHJKLMNPQRSTUVWXYZ',cs=document.querySelectorAll('#code span');if(!still)setInterval(()=>{const j=Math.random()*4|0;cs[j].textContent=L[Math.random()*L.length|0]},1600)})();
 
 // ---- rodapé
-(()=>{const sc=document.getElementById('rodape');const pl=(k,x,w,b=40)=>{const i=mk('img','prop');i.src=P+'cena/'+k+'.png';i.style.left=x;i.style.bottom=b+'px';i.style.width=w+'px';i.alt='';i.loading='lazy';sc.appendChild(i)};
- pl('pinho','3%',120);pl('poste','15%',40);pl('carroca','22%',100);pl('barris','34%',60);pl('florida','60%',110);pl('banco','72%',70);pl('pinho','86%',130);
- const s=sprite(mk('div'),P+'herois/geada.png',224,224,8,1.1,.6);s.style.left='45%';s.style.bottom='30px';sc.appendChild(s)})();
+(()=>{const sc=document.getElementById('rodape');const pl=(k,x,w,b=40,side)=>{const i=mk('img','prop'+(side?' side':''));i.src=P+'cena/'+k+'.png';i.style.left=x;i.style.bottom=b+'px';i.style.width=w+'px';i.alt='';i.loading='lazy';sc.appendChild(i)};
+ pl('pinho','3%',120);pl('poste','15%',40,40,1);pl('carroca','22%',100,40,1);pl('barris','34%',60,40,1);pl('florida','62%',110);pl('banco','74%',70,40,1);pl('pinho','86%',130);
+ const s=spr(P+'herois/geada.png',224,224,8,1.1,134);s.style.left='45%';s.style.bottom='30px';sc.appendChild(s)})();
 
 // ---- aparecer ao rolar
 const io=new IntersectionObserver(e=>e.forEach(i=>{if(i.isIntersecting){i.target.classList.add('in');io.unobserve(i.target)}}),{threshold:.1});
 document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
 
-// ---- APK: ativa sozinho quando o arquivo estiver no ar
-(()=>{const b=document.getElementById('apk'),h=document.getElementById('apkhow');
-fetch(b.getAttribute('href'),{method:'HEAD'}).then(r=>{if(!r.ok||!(r.headers.get('content-type')||'').includes('android'))throw 0;h.textContent='Na primeira vez, permita "instalar apps desta fonte".'}).catch(()=>{b.removeAttribute('href');b.removeAttribute('download');b.className='btn off notch';b.textContent='Em breve'})})();
 </script>
 </body>
 </html>
