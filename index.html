@@ -1,0 +1,589 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Vigília Arcana — Você é o último guardião</title>
+<meta name="claude:search" content="Site de divulgação do jogo Vigília Arcana, uma aventura em pixel art. Mostra a vila, os 20 heróis animados, a Torre dos Monstros, os superchefes do folclore brasileiro e os botões para jogar e baixar. Visual noturno em pixel art, no estilo de um jogo retrô.">
+<meta name="description" content="Vigília Arcana: aventura em pixel art. Proteja a última brasa, escolha entre 20 heróis, enfrente as lendas do Brasil e suba os 100 andares da Torre com até 3 amigos. Grátis.">
+<meta property="og:title" content="Vigília Arcana — Você é o último guardião">
+<meta property="og:description" content="Proteja a última brasa e suba a Torre dos Monstros com seus amigos. Jogue grátis.">
+<meta property="og:image" content="https://vigiliaarcana.nexusup.company/img/menu.jpg">
+<meta property="og:url" content="https://vigiliaarcana.nexusup.company">
+<meta property="og:type" content="website">
+<meta name="theme-color" content="#0d0b14">
+<link rel="icon" href="img/favicon.png">
+<link rel="apple-touch-icon" href="img/apple-touch-icon.png">
+<link rel="preload" href="fonts/silkscreen-latin-700-normal.woff2" as="font" type="font/woff2" crossorigin>
+<style>
+@font-face{font-family:'Silkscreen';src:url(fonts/silkscreen-latin-400-normal.woff2) format('woff2');font-weight:400;font-display:swap}
+@font-face{font-family:'Silkscreen';src:url(fonts/silkscreen-latin-700-normal.woff2) format('woff2');font-weight:700;font-display:swap}
+@font-face{font-family:'Pixelify Sans';src:url(fonts/pixelify-sans-latin-400-normal.woff2) format('woff2');font-weight:400;font-display:swap}
+@font-face{font-family:'Pixelify Sans';src:url(fonts/pixelify-sans-latin-500-normal.woff2) format('woff2');font-weight:500;font-display:swap}
+@font-face{font-family:'Pixelify Sans';src:url(fonts/pixelify-sans-latin-700-normal.woff2) format('woff2');font-weight:700;font-display:swap}
+:root{
+  --bg:#0d0b14;--night:#120f22;--panel:#1a1530;--panel2:#221b3d;--edge:#3a2f63;--dark:#07060c;
+  --gold:#F5C842;--red:#E8504A;--ember:#FF8A3D;--blue:#3E6FE0;--green:#2FA05A;--purple:#5B2E8F;
+  --txt:#EEE8FF;--mut:#A9A0CC;--px:4px;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;overflow-x:hidden}
+body{background:var(--bg);color:var(--txt);font-family:"Pixelify Sans",monospace;font-size:18px;line-height:1.55;overflow-x:hidden;-webkit-font-smoothing:none}
+a{color:inherit;text-decoration:none}
+img,.spr{image-rendering:pixelated;image-rendering:crisp-edges}
+.t{font-family:Silkscreen,monospace;text-transform:uppercase;letter-spacing:.02em}
+.wrap{max-width:1180px;margin:0 auto;padding:0 20px}
+canvas#sky{position:fixed;inset:0;z-index:0;pointer-events:none}
+header,main,footer,nav{position:relative;z-index:1}
+
+/* ---------- moldura pixel (cantos cortados como no jogo) ---------- */
+.notch{clip-path:polygon(0 var(--px),var(--px) var(--px),var(--px) 0,calc(100% - var(--px)) 0,calc(100% - var(--px)) var(--px),100% var(--px),100% calc(100% - var(--px)),calc(100% - var(--px)) calc(100% - var(--px)),calc(100% - var(--px)) 100%,var(--px) 100%,var(--px) calc(100% - var(--px)),0 calc(100% - var(--px)))}
+.panel{background:var(--panel);border:4px solid var(--edge);box-shadow:inset 0 0 0 4px var(--dark),inset 0 -8px 0 4px rgba(0,0,0,.25);padding:26px}
+
+/* ---------- botões no estilo do menu do jogo ---------- */
+.btn{--c:var(--red);--l:#ff9e98;--d:#7a1f1b;font-family:Silkscreen,monospace;text-transform:uppercase;font-size:16px;color:#fff;
+  display:inline-flex;align-items:center;justify-content:center;gap:10px;padding:14px 28px;background:var(--c);border:3px solid var(--l);
+  box-shadow:inset 0 -5px 0 var(--d);cursor:pointer;transition:transform .08s,filter .15s;position:relative}
+.btn:hover{filter:brightness(1.12);transform:translateY(-2px)}
+.btn:active{transform:translateY(2px);box-shadow:inset 0 -1px 0 var(--d)}
+.btn.blue{--c:var(--blue);--l:#a9c2ff;--d:#1d3a86}
+.btn.green{--c:var(--green);--l:#9ee5b6;--d:#135c30}
+.btn.dark{--c:#2a2442;--l:#5c5288;--d:#120e22}
+.btn.purple{--c:var(--purple);--l:var(--gold);--d:#2c1347}
+.btn.off{--c:#24203a;--l:#3d3560;--d:#15112a;color:var(--mut);cursor:default;filter:none;transform:none}
+
+/* ---------- sprites animados ---------- */
+.spr{display:inline-block;background-repeat:no-repeat;width:calc(var(--fw) * var(--s,1px));height:calc(var(--fh) * var(--s,1px));
+  background-size:calc(var(--fw) * var(--n) * var(--s,1px)) calc(var(--fh) * var(--s,1px));animation:play var(--d,1s) steps(var(--n)) infinite}
+@keyframes play{to{background-position-x:calc(var(--fw) * var(--n) * var(--s,1px) * -1)}}
+.ico{display:inline-block;width:48px;height:48px;background:url(img/sp/icones.png) no-repeat;background-size:768px 288px}
+
+/* ---------- nav ---------- */
+nav{position:fixed;top:10px;left:50%;transform:translateX(-50%);z-index:60;width:min(1140px,calc(100% - 20px));display:flex;align-items:center;justify-content:space-between;
+  padding:8px 8px 8px 12px;background:rgba(13,11,20,.88);border:3px solid var(--edge);box-shadow:inset 0 0 0 3px var(--dark)}
+.brand{display:flex;align-items:center;gap:10px;font-family:Silkscreen;font-size:16px}
+.brand img{width:38px;height:38px}
+.brand b{color:var(--gold)}.brand i{color:var(--red);font-style:normal}
+.links{display:flex;gap:20px;font-family:Silkscreen;font-size:12px;text-transform:uppercase;color:var(--mut)}
+.links a:hover{color:var(--gold)}
+nav .btn{padding:9px 16px;font-size:12px}
+
+/* ---------- topo: noite com fogueira ---------- */
+.hero{min-height:100vh;display:flex;flex-direction:column;justify-content:flex-end;position:relative;overflow:hidden}
+.hero-top{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:110px 20px 20px}
+.recorde{position:absolute;top:84px;left:24px;font-family:Silkscreen;font-size:13px;color:var(--mut)}
+.gemas{position:absolute;top:84px;right:24px;font-family:Silkscreen;font-size:13px;text-align:right}
+.gemas b{color:#7fd3ff;display:block}.gemas i{color:var(--ember);font-style:normal}
+.logo{font-family:Silkscreen;font-weight:700;line-height:.92;font-size:clamp(56px,12vw,150px);letter-spacing:.02em}
+.logo .a{color:var(--gold);display:block;text-shadow:0 6px 0 #8a6a12,0 12px 0 #000}
+.logo .b{color:var(--red);display:block;text-shadow:0 6px 0 #7a1f1b,0 12px 0 #000}
+.tagline{font-family:Silkscreen;color:var(--mut);margin:26px 0 26px;font-size:clamp(12px,1.8vw,18px)}
+.menu{display:grid;gap:12px;width:min(560px,100%)}
+.menu .row{display:grid;grid-template-columns:1fr 1fr 1fr;gap:12px}
+.menu .btn{width:100%}
+.ground{position:relative;overflow:hidden;height:220px;background:url(img/sp/grama.png) repeat-x;background-size:96px 96px;background-position:0 60px;image-rendering:pixelated}
+.ground::before{content:"";position:absolute;inset:0;background:linear-gradient(180deg,var(--bg) 0,rgba(13,11,20,.55) 60px,rgba(13,11,20,.35) 100%)}
+.ground::after{content:"";position:absolute;inset:0;background:radial-gradient(ellipse 380px 160px at 50% 70%,rgba(255,138,61,.35),transparent 70%);animation:glow 1.6s steps(3) infinite}
+.scene{position:absolute;inset:0;z-index:2}
+.scene > *{position:absolute;bottom:40px}
+.fogo{left:50%;transform:translateX(-50%);bottom:46px;width:120px;height:120px}
+.fogo canvas{width:120px;height:120px}
+@keyframes glow{50%{opacity:.75}}
+
+/* ---------- história ---------- */
+.story{padding:90px 0 70px;text-align:center}
+.story .box{max-width:860px;margin:0 auto}
+.story p{font-family:Silkscreen;font-size:clamp(15px,2.3vw,24px);line-height:1.9;min-height:6em}
+.story em{font-style:normal;color:var(--gold)}
+.cursor{display:inline-block;width:.6em;height:1em;background:var(--gold);vertical-align:-2px;animation:blink .8s steps(2) infinite}
+@keyframes blink{50%{opacity:0}}
+
+/* ---------- seções ---------- */
+section{padding:90px 0}
+.kick{font-family:Silkscreen;font-size:13px;color:var(--ember);letter-spacing:.1em}
+h2{font-family:Silkscreen;font-size:clamp(28px,4.6vw,50px);line-height:1.05;margin:8px 0 14px;text-shadow:0 4px 0 #000;text-transform:uppercase}
+h2 span{color:var(--gold)}
+.sub{color:var(--mut);max-width:620px;font-size:19px}
+.center{text-align:center}.center .sub{margin:0 auto}
+
+/* faixa de título estilo banner do jogo */
+.banner{display:inline-block;font-family:Silkscreen;font-size:13px;color:var(--gold);background:rgba(0,0,0,.55);padding:6px 14px;border-top:2px solid rgba(245,200,66,.4);border-bottom:2px solid rgba(245,200,66,.4)}
+
+/* ---------- vila (diorama) ---------- */
+.vila-wrap{margin-top:40px;overflow-x:auto;-webkit-overflow-scrolling:touch;border:4px solid var(--edge);box-shadow:inset 0 0 0 4px var(--dark),0 10px 0 #000}
+.vila{position:relative;width:1140px;height:560px;background:url(img/sp/grama.png);background-size:96px 96px;image-rendering:pixelated}
+.vila .path{position:absolute;background:url(img/sp/pedra.png);background-size:72px 72px;image-rendering:pixelated;opacity:.95}
+.prop{position:absolute;image-rendering:pixelated;transition:transform .15s;cursor:default}
+.prop img{display:block;width:100%;height:auto}
+.prop[data-n]:hover{transform:translateY(-4px)}
+.prop[data-n]::after{content:attr(data-n);position:absolute;left:50%;bottom:calc(100% + 4px);transform:translateX(-50%);white-space:nowrap;
+  font-family:Silkscreen;font-size:12px;color:var(--gold);background:rgba(0,0,0,.8);padding:4px 10px;border:2px solid rgba(245,200,66,.5);opacity:0;transition:opacity .15s;pointer-events:none;z-index:5}
+.prop[data-n]:hover::after,.prop[data-n].show::after{opacity:1}
+.vila .walker{position:absolute;bottom:0}
+.vila-tip{margin-top:12px;font-size:15px;color:var(--mut)}
+.vila-info{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-top:22px}
+.vila-info .panel{padding:18px}
+.vila-info h4{font-family:Silkscreen;font-size:14px;color:var(--gold);margin-bottom:4px}
+.vila-info p{font-size:16px;color:var(--mut)}
+
+/* ---------- heróis (seletor como no jogo) ---------- */
+.sel{display:grid;grid-template-columns:1.05fr .95fr;gap:24px;margin-top:40px;align-items:stretch}
+.stage{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;min-height:520px;padding-bottom:26px;overflow:hidden}
+.stage::before{content:"";position:absolute;left:50%;top:42%;width:340px;height:340px;transform:translate(-50%,-50%);border-radius:50%;background:radial-gradient(circle,var(--orb,#ff6b35) 0,transparent 65%);opacity:.35}
+.stage .floor{position:absolute;left:0;right:0;bottom:0;height:120px;background:url(img/sp/tijolo.png);background-size:64px 64px;image-rendering:pixelated;opacity:.6}
+.stage .floor::before{content:"";position:absolute;inset:0;background:linear-gradient(var(--panel),transparent 70%)}
+#bigHero{position:relative;z-index:2;--s:1.7px;cursor:pointer;margin-bottom:6px}
+.hname{position:relative;z-index:2;text-align:center}
+.hname .n{font-family:Silkscreen;font-size:24px;color:var(--orbtxt,var(--gold))}
+.hname .ti{font-size:17px;color:var(--mut)}
+.hstats{position:relative;z-index:2;display:flex;gap:10px;flex-wrap:wrap;justify-content:center;margin-top:12px}
+.tag{font-family:Silkscreen;font-size:11px;padding:5px 10px;background:var(--dark);border:2px solid var(--edge);color:var(--txt);text-transform:uppercase;display:inline-flex;align-items:center;gap:6px}
+.tag .ico{width:22px;height:22px;background-size:352px 132px}
+.hint{position:absolute;top:16px;left:0;right:0;text-align:center;z-index:2;font-family:Silkscreen;font-size:11px;color:var(--mut)}
+.grid20{display:grid;grid-template-columns:repeat(5,1fr);gap:10px;align-content:start}
+.hb{position:relative;aspect-ratio:1;background:var(--dark);border:3px solid var(--edge);cursor:pointer;overflow:hidden;padding:0}
+.hb:hover{border-color:var(--mut)}
+.hb.on{border-color:var(--gold);box-shadow:0 0 0 3px rgba(245,200,66,.25)}
+.hb i{position:absolute;inset:0;background-repeat:no-repeat;background-size:auto 150%;background-position:0 12%;image-rendering:pixelated}
+.hb b{position:absolute;left:0;right:0;bottom:0;font-family:Silkscreen;font-weight:400;font-size:9px;background:rgba(0,0,0,.7);color:var(--txt);padding:2px 0;text-align:center}
+.hb.lock i{filter:grayscale(.2) brightness(.85)}
+.legend{margin-top:14px;font-size:15px;color:var(--mut)}
+.legend b{color:var(--gold);font-weight:500}
+
+/* ---------- torre ---------- */
+.torre{position:relative;background:linear-gradient(180deg,transparent,rgba(18,15,34,.95) 12%,rgba(18,15,34,.95) 88%,transparent)}
+.tgrid{display:grid;grid-template-columns:330px 1fr;gap:50px;align-items:center;margin-top:30px}
+.tower{position:relative;height:640px;display:flex;align-items:flex-end;justify-content:center}
+.tower img{width:280px;height:600px;position:relative;z-index:2}
+.tower .fl{position:absolute;top:10px;right:-6px;z-index:3;font-family:Silkscreen;text-align:center;background:var(--dark);border:3px solid var(--gold);padding:8px 12px}
+.tower .fl b{display:block;font-size:40px;color:var(--gold);line-height:1}
+.tower .fl small{font-size:11px;color:var(--mut)}
+.tower .bats{position:absolute;inset:0;z-index:3;pointer-events:none}
+.tcards{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.tcards .panel{padding:20px;display:flex;gap:14px;align-items:flex-start}
+.tcards h4{font-family:Silkscreen;font-size:16px;color:var(--gold)}
+.tcards p{font-size:16px;color:var(--mut)}
+.curses{margin-top:18px;display:flex;flex-wrap:wrap;gap:8px}
+.curses .tag{border-color:#6b2a33;background:#1e0c12;color:#ffb3ad}
+
+/* ---------- superchefes ---------- */
+.bosses{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:40px}
+.boss{padding:0;overflow:hidden;display:flex;flex-direction:column}
+.boss .arena{height:200px;display:flex;align-items:flex-end;justify-content:center;padding-bottom:18px;background:url(img/sp/lava.png);background-size:72px 72px;image-rendering:pixelated;position:relative}
+.boss .arena::before{content:"";position:absolute;inset:0;background:linear-gradient(180deg,var(--panel) 0,rgba(26,21,48,.55) 55%,rgba(26,21,48,.2))}
+.boss .arena .spr{position:relative;z-index:1}
+.boss .info{padding:18px 20px 22px}
+.boss h4{font-family:Silkscreen;font-size:18px;color:var(--ember)}
+.boss .s{font-size:14px;color:var(--gold);margin:2px 0 8px}
+.boss p{font-size:16px;color:var(--mut)}
+.boss.final{grid-column:1/-1;flex-direction:row}
+.boss.final .arena{width:42%;height:auto;min-height:240px}
+.boss.final .info{display:flex;flex-direction:column;justify-content:center;padding:28px}
+.boss.final h4{font-size:26px;color:var(--red)}
+
+/* ---------- poderes ---------- */
+.powers{display:grid;grid-template-columns:repeat(7,1fr);gap:12px;margin-top:36px}
+.pw{text-align:center;padding:18px 8px}
+.pw .ico{width:64px;height:64px;background-size:1024px 384px;margin-bottom:8px}
+.pw b{display:block;font-family:Silkscreen;font-weight:400;font-size:12px;line-height:1.3}
+
+/* ---------- amigos ---------- */
+.coop{display:grid;grid-template-columns:1fr 1fr;gap:30px;align-items:center;padding:40px;background:radial-gradient(ellipse at 0 0,rgba(62,111,224,.25),transparent 60%),var(--panel)}
+.code{display:flex;gap:10px;margin:22px 0}
+.code span{width:62px;height:74px;display:grid;place-items:center;font-family:Silkscreen;font-size:36px;color:var(--gold);background:var(--dark);border:3px solid #a9c2ff;box-shadow:inset 0 -5px 0 #1d3a86}
+.party{display:flex;justify-content:center;align-items:flex-end;gap:0;position:relative;padding-bottom:24px}
+.party::after{content:"";position:absolute;left:5%;right:5%;bottom:10px;height:44px;background:url(img/sp/grama.png);background-size:48px;image-rendering:pixelated;z-index:0;opacity:.8}
+.party .spr{position:relative;z-index:1;margin:0 -26px;--s:.85px}
+.steps{display:grid;gap:10px;margin-top:6px}
+.steps div{display:flex;gap:12px;align-items:center;font-size:17px}
+.steps div b{font-family:Silkscreen;min-width:34px;height:34px;display:grid;place-items:center;background:var(--blue);border:2px solid #a9c2ff;font-size:14px}
+
+/* ---------- download ---------- */
+.plats{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:40px;text-align:left}
+.plat{display:flex;flex-direction:column}
+.plat.hot{border-color:var(--gold)}
+.plat .top{display:flex;align-items:center;gap:12px;margin-bottom:12px}
+.plat .top .ico{width:56px;height:56px;background-size:896px 336px}
+.plat h3{font-family:Silkscreen;font-size:22px}
+.plat .sz{font-size:15px;color:var(--mut)}
+.plat p{font-size:17px;color:#d4cdee;margin-bottom:18px;flex:1}
+.plat .btn{width:100%}
+.plat .how{margin-top:12px;font-size:15px;color:var(--mut)}
+.plat .how b{color:var(--txt);font-weight:500}
+
+/* ---------- faq ---------- */
+details{margin-top:12px;padding:16px 20px}
+summary{cursor:pointer;font-family:Silkscreen;font-size:15px;list-style:none;display:flex;justify-content:space-between;gap:18px;text-transform:uppercase}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"▼";color:var(--gold);font-size:12px}
+details[open] summary::after{content:"▲"}
+details p{color:var(--mut);margin-top:10px;font-size:17px}
+
+/* ---------- rodapé ---------- */
+footer{position:relative;margin-top:40px}
+footer .ground{height:200px}
+footer .credit{position:relative;text-align:center;padding:26px 20px 30px;background:var(--dark);color:var(--mut);font-size:16px}
+footer .credit a{color:var(--gold)}
+
+.reveal{opacity:0;transform:translateY(24px);transition:opacity .7s steps(6),transform .7s steps(6)}
+.reveal.in{opacity:1;transform:none}
+
+@media(max-width:980px){
+  .links{display:none}
+  .sel,.tgrid,.coop{grid-template-columns:1fr}
+  .tower{height:520px}.tower img{width:224px;height:480px}
+  .bosses{grid-template-columns:1fr 1fr}
+  .boss.final{flex-direction:column}.boss.final .arena{width:100%}
+  .powers{grid-template-columns:repeat(4,1fr)}
+  .vila-info{grid-template-columns:1fr 1fr}
+  .plats{grid-template-columns:1fr}
+  .recorde,.gemas{display:none}
+}
+@media(max-width:600px){
+  body{font-size:17px}
+  .menu .row{grid-template-columns:1fr}
+  .grid20{grid-template-columns:repeat(4,1fr)}
+  .bosses,.tcards{grid-template-columns:1fr}
+  .powers{grid-template-columns:repeat(3,1fr)}
+  .coop{padding:24px 18px}
+  .stage{min-height:440px}
+  #bigHero{--s:1.35px}
+  .party .spr{--s:.6px;margin:0 -20px}
+  .code span{width:52px;height:64px;font-size:30px}
+  section{padding:70px 0}
+  .scene .side{display:none}
+}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.reveal{opacity:1;transform:none}}
+</style>
+</head>
+<body>
+<canvas id="sky"></canvas>
+
+<nav class="notch" style="--px:3px">
+  <a href="#" class="brand"><img src="img/icon.png" alt=""><span><b>VIGÍLIA</b> <i>ARCANA</i></span></a>
+  <div class="links"><a href="#vila">Vila</a><a href="#herois">Heróis</a><a href="#torre">Torre</a><a href="#lendas">Lendas</a><a href="#amigos">Amigos</a><a href="#baixar">Baixar</a></div>
+  <a href="/jogar" class="btn notch" style="--px:3px">Jogar</a>
+</nav>
+
+<!-- ======= TOPO: igual à tela inicial do jogo ======= -->
+<header class="hero">
+  <div class="recorde">RECORDE: ANDAR 100?</div>
+  <div class="gemas"><b>GEMAS: 0</b><i>BRASAS: 1</i></div>
+  <div class="hero-top">
+    <h1 class="logo"><span class="a">Vigília</span><span class="b">Arcana</span></h1>
+    <div class="tagline">Um mundo para explorar. Uma brasa para guardar.</div>
+    <div class="menu">
+      <a href="/jogar" class="btn notch">▶ Jogar agora</a>
+      <div class="row">
+        <a href="#amigos" class="btn blue notch">Amigos</a>
+        <a href="#herois" class="btn dark notch">Heróis</a>
+        <a href="#baixar" class="btn dark notch">Baixar</a>
+      </div>
+      <a href="#lendas" class="btn purple notch">Lendas do Brasil</a>
+    </div>
+  </div>
+  <div class="ground">
+    <div class="scene" id="campo"></div>
+  </div>
+</header>
+
+<!-- ======= HISTÓRIA (texto digitado como na abertura) ======= -->
+<div class="story">
+  <div class="wrap box panel notch">
+    <p id="typed"></p>
+  </div>
+</div>
+
+<main>
+<!-- ======= VILA ======= -->
+<section id="vila">
+  <div class="wrap">
+    <div class="kick">▸ LUGAR SEGURO</div>
+    <h2>A Vila da <span>Brasa</span></h2>
+    <p class="sub">Entre uma noite e outra, a vila é sua casa. Fale com os moradores, troque de roupa, compre poções e prepare a próxima subida.</p>
+    <div class="vila-wrap"><div class="vila" id="vilaMap"></div></div>
+    <div class="vila-tip">Passe o mouse (ou toque) nas casas para ver o que tem em cada uma. No celular, arraste para o lado.</div>
+    <div class="vila-info">
+      <div class="panel notch"><h4>Casa dos Heróis</h4><p>Troque de herói e libere os novos.</p></div>
+      <div class="panel notch"><h4>Ferreiro</h4><p>Armas e equipamentos para o seu guardião.</p></div>
+      <div class="panel notch"><h4>Alquimista</h4><p>Poções para levar na Torre.</p></div>
+      <div class="panel notch"><h4>Presente diário</h4><p>Volte todo dia: o prêmio cresce até o 7º dia.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- ======= HERÓIS ======= -->
+<section id="herois">
+  <div class="wrap">
+    <div class="center">
+      <div class="kick">▸ ESCOLHA SEU HERÓI</div>
+      <h2>20 heróis. <span>Uma brasa.</span></h2>
+      <p class="sub">Os três primeiros já são seus. Os outros 17 você libera sobrevivendo às noites ou com gemas. Clique em um herói para ver o poder dele.</p>
+    </div>
+    <div class="sel">
+      <div class="panel notch stage" id="stage">
+        <div class="hint">TOQUE NO HERÓI PARA VER O ATAQUE</div>
+        <div class="floor"></div>
+        <div id="bigHero" class="spr"></div>
+        <div class="hname"><div class="n" id="hN">Tainá</div><div class="ti" id="hT">a Guardiã da Brasa</div></div>
+        <div class="hstats" id="hS"></div>
+      </div>
+      <div>
+        <div class="grid20" id="grid"></div>
+        <div class="legend"><b>■</b> Inicial · os outros mostram a noite em que são liberados</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ======= PODERES ======= -->
+<section style="padding-top:20px">
+  <div class="wrap center">
+    <div class="kick">▸ MAGIAS</div>
+    <h2>Monte o seu <span>arsenal</span></h2>
+    <p class="sub">O tiro é automático. Você escolhe as magias e solta o poder do herói na hora certa.</p>
+    <div class="powers" id="powers"></div>
+  </div>
+</section>
+
+<!-- ======= TORRE ======= -->
+<section id="torre" class="torre">
+  <div class="wrap">
+    <div class="tgrid">
+      <div class="tower">
+        <canvas class="bats" id="bats"></canvas>
+        <img src="img/sp/torre.png" alt="A Torre dos Monstros">
+        <div class="fl"><small>ANDAR</small><b id="fl">1</b></div>
+      </div>
+      <div>
+        <div class="kick">▸ A TORRE DOS MONSTROS</div>
+        <h2>100 andares.<br><span>Até onde você chega?</span></h2>
+        <p class="sub">Na Torre você luta, abre baús e volta com o ouro. Desvie dos avisos no chão e use o poder na hora certa.</p>
+        <div class="tcards" style="margin-top:24px">
+          <div class="panel notch"><span class="ico" style="background-position:-720px -240px"></span><div><h4>Chefe a cada 5</h4><p>A cada 5 andares, um chefe guarda a passagem.</p></div></div>
+          <div class="panel notch"><span class="ico" style="background-position:-480px -240px"></span><div><h4>Baús</h4><p>Abra os baús e volte com ouro e itens.</p></div></div>
+          <div class="panel notch"><span class="ico" style="background-position:-672px 0"></span><div><h4>Ouro e gemas</h4><p>Gaste na vila para ficar mais forte.</p></div></div>
+          <div class="panel notch"><span class="ico" style="background-position:-528px -96px"></span><div><h4>Dias de bônus</h4><p>Tem dia em que a Torre dá 50% mais ouro e XP.</p></div></div>
+        </div>
+        <div class="curses">
+          <span class="tag">Enxame</span><span class="tag">Fúria</span><span class="tag">Pele de ferro</span><span class="tag">Chuva de fogo</span><span class="tag">Escuridão</span><span class="tag">Campeões</span>
+        </div>
+        <p style="margin-top:10px;font-size:15px;color:var(--mut)">Maldições que mudam as regras de cada subida.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ======= LENDAS ======= -->
+<section id="lendas">
+  <div class="wrap">
+    <div class="center">
+      <div class="kick">▸ SUPERCHEFES</div>
+      <h2>As lendas do <span>Brasil</span> acordaram</h2>
+      <p class="sub">Os monstros que você ouviu nas histórias de criança agora estão na Torre. E não estão de brincadeira.</p>
+    </div>
+    <div class="bosses" id="bosses"></div>
+  </div>
+</section>
+
+<!-- ======= AMIGOS ======= -->
+<section id="amigos">
+  <div class="wrap">
+    <div class="coop panel notch">
+      <div>
+        <div class="kick">▸ JOGUE COM OS AMIGOS</div>
+        <h2>Até <span>4 guardiões</span> juntos</h2>
+        <p class="sub">Pela internet, de qualquer lugar. Andem juntos pela vila e subam a Torre em grupo. Caiu alguém? Levante o amigo e sigam.</p>
+        <div class="code" id="code"><span>B</span><span>R</span><span>A</span><span>S</span></div>
+        <div class="steps">
+          <div><b>1</b>Na vila, vá até a placa AMIGOS</div>
+          <div><b>2</b>Crie a sala e passe o código</div>
+          <div><b>3</b>Quem criou entra na Torre e todos vão junto</div>
+        </div>
+      </div>
+      <div class="party" id="party"></div>
+    </div>
+  </div>
+</section>
+
+<!-- ======= BAIXAR ======= -->
+<section id="baixar">
+  <div class="wrap center">
+    <div class="kick">▸ JOGAR E BAIXAR</div>
+    <h2>Escolha onde <span>jogar</span></h2>
+    <p class="sub">É grátis. Jogue direto no navegador ou instale no seu aparelho.</p>
+    <div class="plats">
+      <div class="panel notch plat hot">
+        <div class="top"><span class="ico" style="background-position:-840px -112px"></span><div><h3>Navegador</h3><div class="sz">Celular ou computador</div></div></div>
+        <p>Abre na hora, sem instalar nada. No celular, vire a tela na horizontal.</p>
+        <a href="/jogar" class="btn notch">▶ Jogar agora</a>
+        <div class="how">Funciona no Chrome, Safari e Edge, inclusive no iPhone.</div>
+      </div>
+      <div class="panel notch plat">
+        <div class="top"><span class="ico" style="background-position:-840px -56px"></span><div><h3>Mac</h3><div class="sz">macOS 11 ou superior · 12 MB</div></div></div>
+        <p>Baixe, abra o .zip e arraste o Vigília Arcana para a pasta Aplicativos.</p>
+        <a href="/downloads/Vigilia-Arcana-Mac-4.7.2.zip" class="btn blue notch" download>Baixar para Mac</a>
+        <div class="how">Na primeira vez: <b>botão direito no app → Abrir → Abrir</b>.</div>
+      </div>
+      <div class="panel notch plat">
+        <div class="top"><span class="ico" style="background-position:0 -112px"></span><div><h3>Android</h3><div class="sz">Android 7.0 ou superior · APK</div></div></div>
+        <p>Baixe o arquivo, permita a instalação pelo navegador e toque em Instalar.</p>
+        <a id="apk" href="/downloads/vigilia-arcana.apk" class="btn green notch" download>Baixar APK</a>
+        <div class="how" id="apkhow">Enquanto isso, jogue pelo navegador do celular.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ======= DÚVIDAS ======= -->
+<section id="faq" style="padding-top:10px">
+  <div class="wrap" style="max-width:820px">
+    <div class="center"><div class="kick">▸ DÚVIDAS</div><h2>Perguntas <span>frequentes</span></h2></div>
+    <details class="panel notch"><summary>O jogo é grátis?</summary><p>Sim. Os 3 primeiros heróis já são seus, e os outros você libera jogando.</p></details>
+    <details class="panel notch"><summary>Funciona no iPhone?</summary><p>Funciona pelo navegador. Abra o site no Safari, toque em Jogar agora e vire o celular na horizontal.</p></details>
+    <details class="panel notch"><summary>Como jogo com meus amigos?</summary><p>Na vila, vá até a placa AMIGOS e crie uma sala. Passe o código de 4 letras para até 3 amigos. Quando quem criou a sala entrar na Torre, todos vão junto.</p></details>
+    <details class="panel notch"><summary>Quais são os controles?</summary><p>O tiro é automático. No computador, use G ou o botão direito do mouse para o poder do herói e F para o especial. No celular, os botões ficam na tela.</p></details>
+    <details class="panel notch"><summary>O Mac diz que não pode abrir o app</summary><p>Isso acontece com apps baixados fora da App Store. Clique com o botão direito no Vigília Arcana, escolha Abrir e confirme. Só precisa fazer uma vez.</p></details>
+    <details class="panel notch"><summary>Meu progresso fica salvo?</summary><p>Sim, fica salvo no aparelho e no navegador em que você joga.</p></details>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="ground"><div class="scene" id="rodape"></div></div>
+  <div class="credit">
+    <div class="brand" style="justify-content:center;margin-bottom:10px"><img src="img/icon.png" alt=""><span><b>VIGÍLIA</b> <i>ARCANA</i></span></div>
+    <p>© 2026 Vigília Arcana. Todos os direitos reservados.</p>
+    <p style="margin-top:4px">Desenvolvido por <a href="https://nexusup.company" target="_blank" rel="noopener">NexusUp Company</a> · NexusUp.company</p>
+  </div>
+</footer>
+
+<script>
+const P='img/sp/';
+const still=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const H=[
+ ['brasa','Tainá','a Guardiã da Brasa','#ff6b35','fogo',0],['geada','Bento','o Escudo de Gelo','#7fd3ff','escudo',0],['folha','Caio','o Arqueiro da Mata','#5fbf4a','dreno',0],
+ ['trovao','Rayra','a Mensageira do Trovão','#ffe14d','raio',3],['mare','Nalu','a Senhora das Marés','#2fa4d9','gelo',6],['pedra','Tião','o Punho de Pedra','#c09068','escudo',9],
+ ['sombra','Lia','a Lâmina da Sombra','#9a6ae2','laminas',12],['sol','Dandi','o Monge do Sol','#ffc93c','dreno',15],['vento','Iberê','o Dançarino do Vento','#9ee6c8','laminas',18],
+ ['veneno','Doutora Graça','a Alquimista','#8bd13c','meteoro',22],['lua','Selene','a Feiticeira da Lua','#c7c9ff','gelo',26],['ferro','Rosa','a Ferreira de Guerra','#ffab5e','fogo',30],
+ ['espirito','Ubiratã','o Xamã dos Espíritos','#4fd1c5','dreno',35],['sangue','Vlado','o Cavaleiro Rubro','#ef5350','dreno',40],['cristal','Mirela','a Guardiã dos Cristais','#f08ad6','escudo',45],
+ ['engrenagem','Tonico','o Inventor','#d9a441','raio',50],['areia','Zaira','a Andarilha do Deserto','#e3b46b','laminas',56],['planta','Juju','a Menina das Flores','#ff8fb1','dreno',63],
+ ['caveira','Barão Ossada','o Necromante','#7be08a','dreno',70],['estrela','Kael','o Viajante das Estrelas','#8f9bff','meteoro',80]];
+// ícones do jogo (grade 16x6, célula 80px na arte original)
+const MAG={fogo:['Bola de Fogo',7,0],gelo:['Nova de Gelo',8,0],raio:['Relâmpago em Cadeia',9,0],meteoro:['Chuva de Meteoros',10,0],escudo:['Escudo Arcano',11,0],laminas:['Lâminas Orbitais',12,0],dreno:['Drenar Vida',13,0]};
+const icoPos=(c,r,sz)=>`-${c*sz}px -${r*sz}px`;
+function sprite(el,img,fw,fh,n,dur,s){el.classList.add('spr');el.style.backgroundImage=`url(${img})`;el.style.setProperty('--fw',fw);el.style.setProperty('--fh',fh);el.style.setProperty('--n',n);el.style.setProperty('--d',dur+'s');if(s)el.style.setProperty('--s',s+'px');return el}
+const mk=(t,c)=>{const e=document.createElement(t);if(c)e.className=c;return e};
+
+// ---- céu em pixels
+(()=>{const c=document.getElementById('sky'),x=c.getContext('2d');let w,h,s=[];
+function r(){w=c.width=innerWidth;h=c.height=innerHeight;s=Array.from({length:Math.min(140,w/7)},()=>({x:Math.random()*w|0,y:Math.random()*h*.8|0,z:Math.random()<.15?3:2,t:Math.random()*6,v:.02+Math.random()*.03}))}
+r();addEventListener('resize',r);
+function d(){x.clearRect(0,0,w,h);for(const p of s){p.t+=p.v;x.globalAlpha=Math.sin(p.t)>.3?.9:.3;x.fillStyle=p.z>2?'#F5C842':'#9a91d6';x.fillRect(p.x,p.y,p.z,p.z)}if(!still)requestAnimationFrame(d)}d()})();
+
+// ---- fogueira em pixel (gerada)
+function fogueira(){const cv=mk('canvas');cv.width=24;cv.height=24;const x=cv.getContext('2d');const pal=['#5a1a0a','#c4361b','#ff6b35','#ff9f3d','#ffd166','#fff3b0'];
+function frame(){x.clearRect(0,0,24,24);
+ x.fillStyle='#4a2c18';x.fillRect(4,19,16,3);x.fillStyle='#6b4226';x.fillRect(6,18,12,2);x.fillStyle='#2e1a0e';x.fillRect(5,21,14,1);
+ for(let y=0;y<16;y++)for(let i=0;i<24;i++){const cx=12,dx=Math.abs(i-cx),hgt=16-y;const wid=(hgt/16)*7+ (Math.random()*1.6-.8);if(dx<wid&&Math.random()>y/22){const k=Math.min(5,Math.floor((1-dx/wid)*3+(hgt/16)*3+Math.random()));x.fillStyle=pal[k];x.fillRect(i,y+2,1,1)}}
+ if(Math.random()<.5){x.fillStyle='#ffd166';x.fillRect(8+Math.random()*8|0,Math.random()*6|0,1,1)}}
+frame();if(!still)setInterval(frame,140);return cv}
+
+// ---- chão do topo: heróis iniciais em volta da fogueira
+(()=>{const sc=document.getElementById('campo');
+ const f=mk('div','fogo');f.appendChild(fogueira());sc.appendChild(f);
+ const place=(img,x,b,w,side)=>{const i=mk('img','prop'+(side?' side':''));i.src=P+'cena/'+img+'.png';i.style.left=x;i.style.bottom=b+'px';i.style.width=w+'px';i.alt='';sc.appendChild(i)};
+ place('pinho','2%',44,150,1);place('tree','10%',40,150,1);place('poste','22%',44,46,1);place('magica','78%',40,150,1);place('pinho','90%',44,140,1);place('flamula','72%',44,46,1);
+ const hs=[['geada',-360],['brasa',-215],['folha',55]];
+ hs.forEach(([k,dx])=>{const s=sprite(mk('div'),P+'herois/'+k+'.png',224,224,8,1.1,.72);s.style.left=`calc(50% + ${dx}px)`;s.style.bottom='34px';if(dx>0)s.style.transform='scaleX(-1)';sc.appendChild(s)});
+})();
+
+// ---- história digitada
+(()=>{const el=document.getElementById('typed');const lines=['A SOMBRA ENGOLIU OS REINOS, UM POR UM.','RESTOU UMA ÚNICA BRASA DA PRIMEIRA CHAMA.','<em>VOCÊ É O ÚLTIMO GUARDIÃO.</em>'];
+ const full=lines.join('<br>');if(still){el.innerHTML=full;return}
+ let started=false;new IntersectionObserver(e=>{if(e[0].isIntersecting&&!started){started=true;let i=0;const plain=full;const t=setInterval(()=>{
+  if(plain[i]==='<'){i=plain.indexOf('>',i)+1}else i++;el.innerHTML=plain.slice(0,i)+(i<plain.length?'<span class="cursor"></span>':'');if(i>=plain.length)clearInterval(t)},38)}},{threshold:.5}).observe(el)})();
+
+// ---- vila (diorama montado com as casas do jogo)
+(()=>{const v=document.getElementById('vilaMap');
+ const path=(l,t,w,h)=>{const p=mk('div','path');Object.assign(p.style,{left:l+'px',top:t+'px',width:w+'px',height:h+'px'});v.appendChild(p)};
+ path(0,330,1140,72);path(534,60,72,500);
+ const pr=(k,x,y,w,n)=>{const d=mk('div','prop');d.style.left=x+'px';d.style.top=y+'px';d.style.width=w+'px';if(n)d.dataset.n=n;const i=mk('img');i.src=P+'cena/'+k+'.png';i.alt=n||'';i.loading='lazy';d.appendChild(i);v.appendChild(d);
+   d.addEventListener('touchstart',()=>{v.querySelectorAll('.show').forEach(e=>e.classList.remove('show'));d.classList.add('show')},{passive:true});return d};
+ pr('pinho',10,10,110);pr('tree',1010,20,120);pr('pinho',1040,380,100);pr('magica',20,400,120);
+ pr('atelie',120,40,270,'Casa dos Heróis');pr('ferreiro',740,60,220,'Ferreiro');
+ pr('alquimista',140,420,220,'Alquimista · Poções');pr('alfaiate',760,416,220,'Alfaiate · Roupas');
+ pr('fonte',490,170,160,'Fonte da Fênix');pr('sabia',380,410,190,'Casa da Sábia');
+ pr('mural',650,230,90,'Mural de Missões');pr('placa',420,250,54,'Placa AMIGOS');pr('feira',980,250,90,'Feira');
+ pr('poco',30,250,80,'Poço');pr('florida',380,90,90);pr('estatua',680,110,60);pr('poste',470,240,36);pr('poste',650,330,36);
+ pr('banco',300,290,60);pr('barris',710,320,50);pr('bau',940,170,48,'Baú');pr('moita',260,200,60);pr('baga',980,120,56);pr('cogu',600,530,30);pr('erva',900,350,30);
+ // guardião andando
+ const g=sprite(mk('div','walker'),P+'herois/brasa.png',224,224,8,1,.36);g.style.top='300px';g.style.left='0px';g.style.zIndex=4;v.appendChild(g);
+ if(!still){let x=40,dir=1;setInterval(()=>{x+=dir*3;if(x>1060||x<20){dir*=-1;g.style.transform=dir<0?'scaleX(-1)':''}g.style.left=x+'px'},50)}
+})();
+
+// ---- seletor de heróis
+(()=>{const grid=document.getElementById('grid'),big=document.getElementById('bigHero'),stage=document.getElementById('stage');
+ let cur=0,atk=false;
+ function show(i){cur=i;const [k,n,t,c,m,noite]=H[i];atk=false;
+  sprite(big,P+'herois/'+k+'.png',224,224,8,1.1);
+  stage.style.setProperty('--orb',c);document.getElementById('hN').textContent=n;document.getElementById('hN').style.color=c;document.getElementById('hT').textContent=t;
+  const mg=MAG[m];document.getElementById('hS').innerHTML=`<span class="tag"><span class="ico" style="background-position:${icoPos(mg[1],mg[2],22)}"></span>${mg[0]}</span><span class="tag">${noite?'Libera na noite '+noite:'Herói inicial'}</span>`;
+  grid.querySelectorAll('.hb').forEach((b,j)=>b.classList.toggle('on',j===i));
+  new Image().src=P+'herois/'+k+'-atk.png'}
+ function attack(){if(atk)return;atk=true;const k=H[cur][0];sprite(big,P+'herois/'+k+'-atk.png',224,224,16,1.1);big.style.animationIterationCount='1';
+  setTimeout(()=>{big.style.animationIterationCount='';show(cur)},1100)}
+ H.forEach(([k,n,t,c,m,noite],i)=>{const b=mk('button','hb'+(noite?' lock':''));b.title=n+', '+t;b.innerHTML=`<i style="background-image:url(${P}herois/${k}.png)"></i><b>${noite?'NOITE '+noite:n.split(' ')[0].toUpperCase()}</b>`;b.onclick=()=>{show(i);if(innerWidth<980)stage.scrollIntoView({behavior:'smooth',block:'center'})};grid.appendChild(b)});
+ big.onclick=attack;show(0);
+ if(!still)setInterval(()=>{if(!atk&&document.visibilityState==='visible'&&Math.random()<.35)attack()},4000);
+})();
+
+// ---- magias
+(()=>{const box=document.getElementById('powers');Object.values(MAG).forEach(([n,c,r])=>{const d=mk('div','panel notch pw');d.innerHTML=`<span class="ico" style="background-position:${icoPos(c,r,64)}"></span><b>${n}</b>`;box.appendChild(d)})})();
+
+// ---- torre: contador e morcegos
+(()=>{const el=document.getElementById('fl');let done=false;
+ new IntersectionObserver(e=>{if(e[0].isIntersecting&&!done){done=true;let n=1;const t=setInterval(()=>{n+=Math.max(1,Math.ceil((100-n)/14));el.textContent=Math.min(n,100);if(n>=100)clearInterval(t)},60)}},{threshold:.4}).observe(el);
+ const c=document.getElementById('bats');const x=c.getContext('2d'); const bat=new Image();bat.src='img/sp/bat.png';
+ function rs(){c.width=c.clientWidth;c.height=c.clientHeight}rs();addEventListener('resize',rs);
+ const bs=Array.from({length:5},(_,i)=>({a:Math.random()*6,r:60+i*22,y:80+i*70,s:.01+Math.random()*.015,f:0}));
+ let t=0;function d(){t++;x.clearRect(0,0,c.width,c.height);x.imageSmoothingEnabled=false;
+  for(const b of bs){b.a+=b.s;const px=c.width/2+Math.cos(b.a)*b.r*1.3,py=b.y+Math.sin(b.a*2)*12;if(bat.complete&&bat.naturalWidth){const fw=bat.naturalWidth/8,fh=bat.naturalHeight;const fr=(t/6|0)%8;x.drawImage(bat,fr*fw,0,fw,fh,px-fw/4,py,fw/2,fh/2)}}
+  if(!still)requestAnimationFrame(d)}d()})();
+
+// ---- superchefes
+(()=>{const B=[
+ ['curupira','Curupira','O guardião de cabelo de fogo','Protetor das matas, tem os pés virados para trás para enganar caçadores.',106,100],
+ ['mula','Mula-sem-Cabeça','Fogo onde devia ter cabeça','Uma mula que solta fogo no lugar da cabeça e galopa pelas noites de quinta.',114,104],
+ ['iara','Iara','O canto que afoga','A mãe-d’água dos rios. O canto dela puxa os pescadores para o fundo.',106,102],
+ ['boitata','Boitatá','A cobra de fogo dos campos','Cobra de fogo que protege os campos das queimadas. Seus olhos brilham como brasa.',132,122],
+ ['lobisomem','Lobisomem','A fera da sexta-feira','Em noite de lua cheia, um homem vira lobo e corre pelas encruzilhadas.',110,106],
+ ['cuca','Cuca','A bruxa-jacaré que nunca dorme','A bruxa jacaré das cantigas de ninar. Pega quem não dorme cedo.',104,98],
+ ['mapinguari','Mapinguari','O gigante com a boca na barriga','Gigante peludo da floresta, com uma boca na barriga e passos que derrubam árvores.',138,130],
+ ['corposeco','Corpo-Seco','O morto que a terra não quis','Foi tão ruim em vida que nem a terra quis guardar o corpo dele.',108,106],
+ ['anhanga','Anhangá','O cervo fantasma de olhos de fogo','Espírito protetor dos animais, que aparece como um veado branco de olhos de fogo.',128,116]];
+ const box=document.getElementById('bosses');
+ B.forEach(([k,n,s,l,fw,fh])=>{const d=mk('div','panel notch boss reveal');const a=mk('div','arena');a.appendChild(sprite(mk('div'),P+'chefes/'+k+'.png',fw,fh,8,.9,1.4));const i=mk('div','info');i.innerHTML=`<h4>${n}</h4><div class="s">${s}</div><p>${l}</p>`;d.append(a,i);box.appendChild(d)});
+ const f=mk('div','panel notch boss final reveal');const a=mk('div','arena');a.appendChild(sprite(mk('div'),P+'chefes/devorador.png',118,110,8,.9,2));
+ const i=mk('div','info');i.innerHTML=`<div class="kick">▸ O DONO DA TORRE</div><h4>O Devorador</h4><p style="font-size:18px;margin-top:8px">A Sombra em pessoa. Come a luz ao redor e cresce no escuro. Dizem que cada monstro da Torre nasceu de um sonho ruim dele.</p><p style="margin-top:12px;color:var(--gold)">Ele espera no topo. Você vai chegar lá?</p>`;
+ f.append(a,i);box.appendChild(f)})();
+
+// ---- grupo de amigos
+(()=>{const p=document.getElementById('party');[['brasa',0],['geada',1],['folha',0],['trovao',1]].forEach(([k,flip])=>{const s=sprite(mk('div'),P+'herois/'+k+'.png',224,224,8,1+Math.random()*.3);if(flip)s.style.transform='scaleX(-1)';p.appendChild(s)});
+ const L='ABCDEFGHJKLMNPQRSTUVWXYZ',cs=document.querySelectorAll('#code span');if(!still)setInterval(()=>{const j=Math.random()*4|0;cs[j].textContent=L[Math.random()*L.length|0]},1600)})();
+
+// ---- rodapé
+(()=>{const sc=document.getElementById('rodape');const pl=(k,x,w,b=40)=>{const i=mk('img','prop');i.src=P+'cena/'+k+'.png';i.style.left=x;i.style.bottom=b+'px';i.style.width=w+'px';i.alt='';i.loading='lazy';sc.appendChild(i)};
+ pl('pinho','3%',120);pl('poste','15%',40);pl('carroca','22%',100);pl('barris','34%',60);pl('florida','60%',110);pl('banco','72%',70);pl('pinho','86%',130);
+ const s=sprite(mk('div'),P+'herois/geada.png',224,224,8,1.1,.6);s.style.left='45%';s.style.bottom='30px';sc.appendChild(s)})();
+
+// ---- aparecer ao rolar
+const io=new IntersectionObserver(e=>e.forEach(i=>{if(i.isIntersecting){i.target.classList.add('in');io.unobserve(i.target)}}),{threshold:.1});
+document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
+
+// ---- APK: ativa sozinho quando o arquivo estiver no ar
+(()=>{const b=document.getElementById('apk'),h=document.getElementById('apkhow');
+fetch(b.getAttribute('href'),{method:'HEAD'}).then(r=>{if(!r.ok||!(r.headers.get('content-type')||'').includes('android'))throw 0;h.textContent='Na primeira vez, permita "instalar apps desta fonte".'}).catch(()=>{b.removeAttribute('href');b.removeAttribute('download');b.className='btn off notch';b.textContent='Em breve'})})();
+</script>
+</body>
+</html>
