@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Vigília Arcana — Você é o último guardião</title>
-<meta name="claude:search" content="Site de divulgação do jogo Vigília Arcana, uma aventura em pixel art. Mostra o mapa da vila, os 20 heróis animados, a Torre dos Monstros, os superchefes do folclore brasileiro e os botões para baixar no Android, no Windows e no Mac. Visual noturno em pixel art, no estilo de um jogo retrô.">
+<meta name="claude:search" content="Site de divulgação do jogo Vigília Arcana, uma aventura em pixel art. Mostra a vila, os 20 heróis animados, a Torre dos Monstros, os superchefes do folclore brasileiro e os botões para baixar no Android, no Windows e no Mac. Visual noturno em pixel art, no estilo de um jogo retrô.">
 <meta name="description" content="Vigília Arcana: aventura em pixel art. Proteja a última brasa, escolha entre 20 heróis, enfrente as lendas do Brasil e suba os 100 andares da Torre com até 3 amigos. Grátis.">
 <meta property="og:title" content="Vigília Arcana — Você é o último guardião">
 <meta property="og:description" content="Proteja a última brasa e suba a Torre dos Monstros com seus amigos. Jogue grátis.">
@@ -111,10 +111,10 @@ h2 span{color:var(--gold)}
 .banner{display:inline-block;font-family:Silkscreen,monospace;font-size:13px;color:var(--gold);background:rgba(0,0,0,.55);padding:6px 14px;border-top:2px solid rgba(245,200,66,.4);border-bottom:2px solid rgba(245,200,66,.4)}
 
 /* ---------- vila (mapa inteiro, direto do jogo) ---------- */
-.mapa{display:block;margin-top:36px;border:4px solid var(--edge);box-shadow:inset 0 0 0 4px var(--dark),0 10px 0 #000;background:#1c3b1a;position:relative}
+.mapa{display:block;max-width:620px;margin:36px auto 0;border:4px solid var(--edge);box-shadow:inset 0 0 0 4px var(--dark),0 10px 0 #000;background:#1c3b1a;position:relative}
 .mapa img{display:block;width:100%;height:auto;image-rendering:auto}
 .mapa .zoom{position:absolute;right:10px;bottom:10px;font-family:Silkscreen,monospace;font-size:11px;background:rgba(0,0,0,.75);color:var(--gold);padding:6px 10px;border:2px solid rgba(245,200,66,.5)}
-.vila-tip{margin-top:12px;font-size:15px;color:var(--mut)}
+.vila-tip{margin:12px auto 0;max-width:620px;text-align:center;font-size:15px;color:var(--mut)}
 .vila-info{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-top:22px}
 .vila-info .panel{padding:18px}
 .vila-info h4{font-family:Silkscreen,monospace;font-size:14px;color:var(--gold);margin-bottom:4px}
@@ -300,8 +300,8 @@ footer .credit a{color:var(--gold)}
     <div class="kick">▸ LUGAR SEGURO</div>
     <h2>A Vila da <span>Brasa</span></h2>
     <p class="sub">Entre uma noite e outra, a vila é sua casa. Fale com os moradores, troque de roupa, compre poções e prepare a próxima subida.</p>
-    <a class="mapa notch" href="/img/vila-mapa-hd.webp" target="_blank" rel="noopener"><img src="/img/vila-mapa.webp" alt="Mapa completo da Vila da Brasa, com a Torre dos Monstros ao norte, a praça com a fogueira no centro, as lojas em volta, o lago a leste e as matas e ruínas nos cantos" width="1520" height="1140" loading="lazy"><span class="zoom">⤢ Ver em tela cheia</span></a>
-    <div class="vila-tip">O mapa inteiro da vila, do jeito que está no jogo: a Torre dos Monstros ao norte, a praça da fogueira no centro, as lojas em volta, o lago e as matas para explorar.</div>
+    <a class="mapa notch" href="/img/vila-centro-hd.webp" target="_blank" rel="noopener"><img src="/img/vila-centro.webp" alt="A Vila da Brasa vista de cima: a Torre dos Monstros, o portão da vila, a praça com o altar e as casas de Armas, Magias, Roupas, Poções e a Casa dos Heróis" width="620" height="710" loading="lazy"><span class="zoom">⤢ Ampliar</span></a>
+    <div class="vila-tip">A vila do jeito que está no jogo: a Torre dos Monstros no alto, a praça com o altar no centro e as casas em volta.</div>
     <div class="vila-info">
       <div class="panel notch"><h4>Casa dos Heróis</h4><p>Troque de herói e libere os novos.</p></div>
       <div class="panel notch"><h4>Ferreiro</h4><p>Armas e equipamentos para o seu guardião.</p></div>
