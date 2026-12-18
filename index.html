@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Vigília Arcana — Você é o último guardião</title>
-<meta name="claude:search" content="Site de divulgação do jogo Vigília Arcana, uma aventura em pixel art. Mostra o mapa da vila, os 20 heróis animados, a Torre dos Monstros, os superchefes do folclore brasileiro e os botões para baixar o APK e a versão de Mac. Visual noturno em pixel art, no estilo de um jogo retrô.">
+<meta name="claude:search" content="Site de divulgação do jogo Vigília Arcana, uma aventura em pixel art. Mostra o mapa da vila, os 20 heróis animados, a Torre dos Monstros, os superchefes do folclore brasileiro e os botões para baixar no Android, no Windows e no Mac. Visual noturno em pixel art, no estilo de um jogo retrô.">
 <meta name="description" content="Vigília Arcana: aventura em pixel art. Proteja a última brasa, escolha entre 20 heróis, enfrente as lendas do Brasil e suba os 100 andares da Torre com até 3 amigos. Grátis.">
 <meta property="og:title" content="Vigília Arcana — Você é o último guardião">
 <meta property="og:description" content="Proteja a última brasa e suba a Torre dos Monstros com seus amigos. Jogue grátis.">
@@ -79,7 +79,7 @@ nav .btn{padding:9px 16px;font-size:12px}
 .tagline{font-family:Silkscreen,monospace;color:var(--mut);margin:26px 0 26px;font-size:clamp(12px,1.8vw,18px)}
 .menu{display:grid;gap:12px;width:min(560px,100%)}
 .menu .row{display:grid;grid-template-columns:1fr 1fr 1fr;gap:12px}
-.menu .row.two{grid-template-columns:1fr 1fr}
+.menu .row.three .btn{padding:14px 10px}
 .menu .btn{width:100%}
 .ground{position:relative;overflow:hidden;height:220px;background:url(img/sp/grama.png) repeat-x;background-size:96px 96px;background-position:0 60px;image-rendering:pixelated}
 .ground::before{content:"";position:absolute;inset:0;background:linear-gradient(180deg,var(--bg) 0,rgba(13,11,20,.55) 60px,rgba(13,11,20,.35) 100%)}
@@ -193,7 +193,7 @@ h2 span{color:var(--gold)}
 .steps div b{font-family:Silkscreen,monospace;min-width:34px;height:34px;display:grid;place-items:center;background:var(--blue);border:2px solid #a9c2ff;font-size:14px}
 
 /* ---------- download ---------- */
-.plats{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin-top:40px;text-align:left;max-width:860px;margin-left:auto;margin-right:auto}
+.plats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:40px;text-align:left}
 .plat{display:flex;flex-direction:column}
 .plat.hot{border-color:var(--gold)}
 .plat .top{display:flex;align-items:center;gap:12px;margin-bottom:12px}
@@ -235,8 +235,8 @@ footer .credit a{color:var(--gold)}
 }
 @media(max-width:600px){
   body{font-size:17px}
-  .menu .row:not(.two){grid-template-columns:1fr}
-  .menu .row.two .btn{padding:12px 8px;font-size:13px}
+  .menu .row:not(.three){grid-template-columns:1fr}
+  .menu .row.three .btn{padding:12px 6px;font-size:12px;gap:6px}
   .grid20{grid-template-columns:repeat(4,1fr)}
   .bosses,.tcards{grid-template-columns:1fr}
   .powers{grid-template-columns:repeat(3,1fr)}
@@ -268,9 +268,10 @@ footer .credit a{color:var(--gold)}
     <h1 class="logo"><span class="a">Vigília</span><span class="b">Arcana</span></h1>
     <div class="tagline">Um mundo para explorar. Uma brasa para guardar.</div>
     <div class="menu">
-      <div class="row two">
-        <a href="/downloads/Vigilia-Arcana-4.7.2.apk" class="btn green notch" download><svg viewBox="0 0 8 8" width="14" height="14" fill="currentColor" style="shape-rendering:crispEdges" aria-hidden="true"><path d="M3 0h2v4h2v1H6v1H5v1H3V6H2V5H1V4h2z"/><path d="M0 7h8v1H0z"/></svg>Baixar APK</a>
-        <a href="/downloads/Vigilia-Arcana-Mac-4.7.2.zip" class="btn blue notch" download><svg viewBox="0 0 8 8" width="14" height="14" fill="currentColor" style="shape-rendering:crispEdges" aria-hidden="true"><path d="M3 0h2v4h2v1H6v1H5v1H3V6H2V5H1V4h2z"/><path d="M0 7h8v1H0z"/></svg>Baixar para Mac</a>
+      <div class="row three">
+        <a href="/downloads/Vigilia-Arcana-4.7.2.apk" class="btn green notch" download><svg viewBox="0 0 8 8" width="14" height="14" fill="currentColor" style="shape-rendering:crispEdges" aria-hidden="true"><path d="M3 0h2v4h2v1H6v1H5v1H3V6H2V5H1V4h2z"/><path d="M0 7h8v1H0z"/></svg>Android</a>
+        <a href="/downloads/Vigilia-Arcana-Windows-4.7.2.zip" class="btn notch" download><svg viewBox="0 0 8 8" width="14" height="14" fill="currentColor" style="shape-rendering:crispEdges" aria-hidden="true"><path d="M3 0h2v4h2v1H6v1H5v1H3V6H2V5H1V4h2z"/><path d="M0 7h8v1H0z"/></svg>Windows</a>
+        <a href="/downloads/Vigilia-Arcana-Mac-4.7.2.zip" class="btn blue notch" download><svg viewBox="0 0 8 8" width="14" height="14" fill="currentColor" style="shape-rendering:crispEdges" aria-hidden="true"><path d="M3 0h2v4h2v1H6v1H5v1H3V6H2V5H1V4h2z"/><path d="M0 7h8v1H0z"/></svg>Mac</a>
       </div>
       <div class="row">
         <a href="#vila" class="btn dark notch">A Vila</a>
@@ -418,6 +419,12 @@ footer .credit a{color:var(--gold)}
         <div class="how">Na primeira vez, permita <b>instalar apps desta fonte</b> para o navegador.</div>
       </div>
       <div class="panel notch plat">
+        <div class="top"><span class="ico" style="background-position:-840px -112px"></span><div><h3>Windows</h3><div class="sz">Windows 10 ou 11 · 13 MB</div></div></div>
+        <p>Baixe o .zip, extraia a pasta e abra o Vigília Arcana.exe.</p>
+        <a href="/downloads/Vigilia-Arcana-Windows-4.7.2.zip" class="btn notch" download><svg viewBox="0 0 8 8" width="14" height="14" fill="currentColor" style="shape-rendering:crispEdges" aria-hidden="true"><path d="M3 0h2v4h2v1H6v1H5v1H3V6H2V5H1V4h2z"/><path d="M0 7h8v1H0z"/></svg>Baixar para Windows</a>
+        <div class="how">Se aparecer "O Windows protegeu o computador": <b>Mais informações → Executar assim mesmo</b>.</div>
+      </div>
+      <div class="panel notch plat">
         <div class="top"><span class="ico" style="background-position:-840px -56px"></span><div><h3>Mac</h3><div class="sz">macOS 11 ou superior · 12 MB</div></div></div>
         <p>Baixe, abra o .zip e arraste o Vigília Arcana para a pasta Aplicativos.</p>
         <a href="/downloads/Vigilia-Arcana-Mac-4.7.2.zip" class="btn blue notch" download><svg viewBox="0 0 8 8" width="14" height="14" fill="currentColor" style="shape-rendering:crispEdges" aria-hidden="true"><path d="M3 0h2v4h2v1H6v1H5v1H3V6H2V5H1V4h2z"/><path d="M0 7h8v1H0z"/></svg>Baixar para Mac</a>
@@ -434,9 +441,10 @@ footer .credit a{color:var(--gold)}
     <div class="center"><div class="kick">▸ DÚVIDAS</div><h2>Perguntas <span>frequentes</span></h2></div>
     <details class="panel notch"><summary>O Android disse que o app é de fonte desconhecida</summary><p>O aviso aparece para todo app instalado fora da Play Store. Permita a instalação pelo navegador e toque em Instalar. Só precisa fazer isso uma vez.</p></details>
     <details class="panel notch"><summary>O jogo é grátis?</summary><p>Sim. Os 3 primeiros heróis já são seus, e os outros você libera jogando.</p></details>
-    <details class="panel notch"><summary>Funciona no iPhone?</summary><p>Ainda não. Por enquanto o Vigília Arcana tem versão para Android e para Mac.</p></details>
+    <details class="panel notch"><summary>Funciona no iPhone?</summary><p>Ainda não. Por enquanto o Vigília Arcana tem versão para Android, Windows e Mac.</p></details>
     <details class="panel notch"><summary>Como jogo com meus amigos?</summary><p>Na vila, vá até a placa AMIGOS e crie uma sala. Passe o código de 4 letras para até 3 amigos. Quando quem criou a sala entrar na Torre, todos vão junto.</p></details>
     <details class="panel notch"><summary>Quais são os controles?</summary><p>O tiro é automático. No computador, use G ou o botão direito do mouse para o poder do herói e F para o especial. No celular, os botões ficam na tela.</p></details>
+    <details class="panel notch"><summary>O Windows disse que protegeu o computador</summary><p>Esse aviso aparece com jogos novos baixados da internet. Clique em Mais informações e depois em Executar assim mesmo. Só precisa fazer isso uma vez.</p></details>
     <details class="panel notch"><summary>O Mac diz que não pode abrir o app</summary><p>Isso acontece com apps baixados fora da App Store. Clique com o botão direito no Vigília Arcana, escolha Abrir e confirme. Só precisa fazer uma vez.</p></details>
     <details class="panel notch"><summary>Meu progresso fica salvo?</summary><p>Sim, fica salvo no aparelho e no navegador em que você joga.</p></details>
   </div>
