@@ -120,29 +120,22 @@ h2 span{color:var(--gold)}
 .vila-info h4{font-family:Silkscreen,monospace;font-size:14px;color:var(--gold);margin-bottom:4px}
 .vila-info p{font-size:16px;color:var(--mut)}
 
-/* ---------- heróis (seletor como no jogo) ---------- */
-.sel{display:grid;grid-template-columns:1.05fr .95fr;gap:24px;margin-top:40px;align-items:stretch}
-.stage{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;min-height:520px;padding-bottom:26px;overflow:hidden}
-.stage::before{content:"";position:absolute;left:50%;top:42%;width:340px;height:340px;transform:translate(-50%,-50%);border-radius:50%;background:radial-gradient(circle,var(--orb,#ff6b35) 0,transparent 65%);opacity:.35}
-.stage .floor{position:absolute;left:0;right:0;bottom:0;height:120px;background:url(img/sp/tijolo.png);background-size:64px 64px;image-rendering:pixelated;opacity:.6}
-.stage .floor::before{content:"";position:absolute;inset:0;background:linear-gradient(var(--panel),transparent 70%)}
-#bigHero{position:relative;z-index:2;width:min(380px,86%);cursor:pointer;margin:0 auto 6px}
-.hname{position:relative;z-index:2;text-align:center}
-.hname .n{font-family:Silkscreen,monospace;font-size:24px;color:var(--orbtxt,var(--gold))}
-.hname .ti{font-size:17px;color:var(--mut)}
-.hstats{position:relative;z-index:2;display:flex;gap:10px;flex-wrap:wrap;justify-content:center;margin-top:12px}
-.tag{font-family:Silkscreen,monospace;font-size:11px;padding:5px 10px;background:var(--dark);border:2px solid var(--edge);color:var(--txt);text-transform:uppercase;display:inline-flex;align-items:center;gap:6px}
-.tag .ico{width:22px;height:22px;background-size:352px 132px}
-.hint{position:absolute;top:16px;left:0;right:0;text-align:center;z-index:2;font-family:Silkscreen,monospace;font-size:11px;color:var(--mut)}
-.grid20{display:grid;grid-template-columns:repeat(5,1fr);gap:10px;align-content:start}
-.hb{position:relative;aspect-ratio:1;background:var(--dark);border:3px solid var(--edge);cursor:pointer;overflow:hidden;padding:0}
-.hb:hover{border-color:var(--mut)}
-.hb.on{border-color:var(--gold);box-shadow:0 0 0 3px rgba(245,200,66,.25)}
-.hb canvas{position:absolute;left:0;top:0;width:100%;height:100%;image-rendering:pixelated}
-.hb b{position:absolute;left:0;right:0;bottom:0;font-family:Silkscreen,monospace;font-weight:400;font-size:9px;background:rgba(0,0,0,.7);color:var(--txt);padding:2px 0;text-align:center}
-.hb.lock canvas{filter:brightness(.8)}
-.legend{margin-top:14px;font-size:15px;color:var(--mut)}
-.legend b{color:var(--gold);font-weight:500}
+/* ---------- heróis (grade de cartas) ---------- */
+.heroes{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:12px;margin-top:36px}
+.hc{position:relative;background:var(--panel);border:3px solid var(--edge);box-shadow:inset 0 0 0 3px var(--dark);padding:10px 10px 14px;text-align:center;cursor:pointer;overflow:hidden}
+.hc::before{content:"";position:absolute;left:50%;top:34%;width:80%;aspect-ratio:1;transform:translate(-50%,-50%);border-radius:50%;background:radial-gradient(circle,var(--orb) 0,transparent 66%);opacity:.32}
+.hc:hover{border-color:var(--orb)}
+.hc .spr{position:relative;width:100%;margin:-6% 0 2%}
+.hc h4{position:relative;font-family:Silkscreen,monospace;font-size:14px;color:var(--orb);line-height:1.2}
+.hc .ti{position:relative;font-size:13px;color:var(--mut);line-height:1.25;margin:2px 0 8px}
+.hc .pw2{position:relative;font-size:13px;line-height:1.3;text-align:left;display:grid;gap:4px}
+.hc .pw2 b{font-family:Silkscreen,monospace;font-weight:400;font-size:9px;color:var(--gold);display:block}
+.hc .nt{position:absolute;top:6px;left:6px;z-index:2;font-family:Silkscreen,monospace;font-size:9px;background:var(--dark);border:2px solid var(--edge);padding:2px 5px;color:var(--mut)}
+.hc.ini .nt{color:var(--gold);border-color:#6b5520}
+.hc.secret{cursor:default;--orb:#5b2e8f}
+.hc.secret .spr{filter:brightness(0) drop-shadow(0 0 6px rgba(157,123,255,.55))}
+.hc.secret h4{color:var(--mut);letter-spacing:.2em}
+.legend{font-size:15px;color:var(--mut)}.legend b{color:var(--gold);font-weight:500}
 
 /* ---------- torre ---------- */
 .torre{position:relative;background:linear-gradient(180deg,transparent,rgba(18,15,34,.95) 12%,rgba(18,15,34,.95) 88%,transparent)}
@@ -155,6 +148,8 @@ h2 span{color:var(--gold)}
 .tower .bats{position:absolute;inset:0;z-index:3;pointer-events:none}
 .tcards{display:grid;grid-template-columns:1fr 1fr;gap:14px}
 .tcards .panel{padding:20px;display:flex;gap:14px;align-items:flex-start}
+.tcards .tico{width:48px;height:48px;flex:none;object-fit:contain;image-rendering:pixelated}
+.tcards .ico{flex:none}
 .tcards h4{font-family:Silkscreen,monospace;font-size:16px;color:var(--gold)}
 .tcards p{font-size:16px;color:var(--mut)}
 .curses{margin-top:18px;display:flex;flex-wrap:wrap;gap:8px}
@@ -174,6 +169,9 @@ h2 span{color:var(--gold)}
 .boss.final .arena{width:42%;height:auto;min-height:240px}
 .boss.final .info{display:flex;flex-direction:column;justify-content:center;padding:28px}
 .boss.final h4{font-size:26px;color:var(--red)}
+.boss.secret .arena .spr{filter:brightness(0) drop-shadow(0 0 8px rgba(232,80,74,.7))}
+.boss.secret h4{letter-spacing:.2em;color:var(--mut)}
+.boss.final.secret h4{color:var(--red)}
 
 /* ---------- poderes ---------- */
 .powers{display:grid;grid-template-columns:repeat(7,1fr);gap:12px;margin-top:36px}
@@ -224,7 +222,8 @@ footer .credit a{color:var(--gold)}
 
 @media(max-width:980px){
   .links{display:none}
-  .sel,.tgrid,.coop{grid-template-columns:1fr}
+  .tgrid,.coop{grid-template-columns:1fr}
+  .heroes{grid-template-columns:repeat(4,minmax(0,1fr))}
   .tower{height:520px}.tower img{width:224px;height:480px}
   .bosses{grid-template-columns:1fr 1fr}
   .boss.final{flex-direction:column}.boss.final .arena{width:100%}
@@ -237,11 +236,11 @@ footer .credit a{color:var(--gold)}
   body{font-size:17px}
   .menu .row:not(.three){grid-template-columns:1fr}
   .menu .row.three .btn{padding:12px 6px;font-size:12px;gap:6px}
-  .grid20{grid-template-columns:repeat(4,1fr)}
+  .heroes{grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+  .hc{padding:6px 5px 10px}.hc h4{font-size:11px}.hc .ti{font-size:11px}.hc .pw2{font-size:11px}.hc .pw2 b{font-size:8px}
   .bosses,.tcards{grid-template-columns:1fr}
   .powers{grid-template-columns:repeat(3,1fr)}
   .coop{padding:24px 18px}
-  .stage{min-height:440px}
   .code span{width:52px;height:64px;font-size:30px}
   section{padding:70px 0}
   .scene .side{display:none}
@@ -317,21 +316,10 @@ footer .credit a{color:var(--gold)}
     <div class="center">
       <div class="kick">▸ ESCOLHA SEU HERÓI</div>
       <h2>20 heróis. <span>Uma brasa.</span></h2>
-      <p class="sub">Os três primeiros já são seus. Os outros 17 você libera sobrevivendo às noites ou com gemas. Clique em um herói para ver o poder dele.</p>
+      <p class="sub">Os três primeiros já são seus. Os outros você libera sobrevivendo às noites. Cada herói tem um poder e um especial só dele.</p>
     </div>
-    <div class="sel">
-      <div class="panel notch stage" id="stage">
-        <div class="hint">TOQUE NO HERÓI PARA VER O ATAQUE</div>
-        <div class="floor"></div>
-        <div id="bigHero" class="spr"></div>
-        <div class="hname"><div class="n" id="hN">Tainá</div><div class="ti" id="hT">a Guardiã da Brasa</div></div>
-        <div class="hstats" id="hS"></div>
-      </div>
-      <div>
-        <div class="grid20" id="grid"></div>
-        <div class="legend"><b>■</b> Inicial · os outros mostram a noite em que são liberados</div>
-      </div>
-    </div>
+    <div class="heroes" id="heroes"></div>
+    <p class="legend center" style="margin-top:16px">Toque num herói para ver o ataque. Os <b>???</b> você só descobre jogando.</p>
   </div>
 </section>
 
@@ -359,8 +347,8 @@ footer .credit a{color:var(--gold)}
         <h2>100 andares.<br><span>Até onde você chega?</span></h2>
         <p class="sub">Na Torre você luta, abre baús e volta com o ouro. Desvie dos avisos no chão e use o poder na hora certa.</p>
         <div class="tcards" style="margin-top:24px">
-          <div class="panel notch"><span class="ico" style="background-position:-720px -240px"></span><div><h4>Chefe a cada 5</h4><p>A cada 5 andares, um chefe guarda a passagem.</p></div></div>
-          <div class="panel notch"><span class="ico" style="background-position:-480px -240px"></span><div><h4>Baús</h4><p>Abra os baús e volte com ouro e itens.</p></div></div>
+          <div class="panel notch"><img class="tico" src="/img/sp/torre.png" alt="" style="object-fit:contain"><div><h4>Chefe a cada 5</h4><p>A cada 5 andares, um chefe guarda a passagem.</p></div></div>
+          <div class="panel notch"><img class="tico" src="/img/sp/cena/bau.png" alt=""><div><h4>Baús</h4><p>Abra os baús e volte com ouro e itens.</p></div></div>
           <div class="panel notch"><span class="ico" style="background-position:-672px 0"></span><div><h4>Ouro e gemas</h4><p>Gaste na vila para ficar mais forte.</p></div></div>
           <div class="panel notch"><span class="ico" style="background-position:-528px -96px"></span><div><h4>Dias de bônus</h4><p>Tem dia em que a Torre dá 50% mais ouro e XP.</p></div></div>
         </div>
@@ -379,7 +367,7 @@ footer .credit a{color:var(--gold)}
     <div class="center">
       <div class="kick">▸ SUPERCHEFES</div>
       <h2>As lendas do <span>Brasil</span> acordaram</h2>
-      <p class="sub">Os monstros que você ouviu nas histórias de criança agora estão na Torre. E não estão de brincadeira.</p>
+      <p class="sub">Os monstros que você ouviu nas histórias de criança agora estão na Torre. Alguns você conhece. Os outros, só lá dentro.</p>
     </div>
     <div class="bosses" id="bosses"></div>
   </div>
@@ -463,6 +451,7 @@ footer .credit a{color:var(--gold)}
 <script>
 const P='img/sp/';
 const still=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const POW={"brasa": ["Lâmina Ardente", "Corte que deixa queimando.", "Muralha de Chamas", "Parede de fogo que queima e barra tiros."], "geada": ["Escudada Gélida", "Empurra e deixa lento.", "Domo de Cristal", "Escudo forte e congela em volta."], "folha": ["Flecha de Espinho", "Flecha que prende no lugar.", "Chuva de Folhas", "Flechas caem numa área grande."], "trovao": ["Estocada Elétrica", "Raio que pula em 3 inimigos.", "Investida Relâmpago", "Atravessa tudo em linha reta e atordoa."], "mare": ["Jato d’Água", "Jato que empurra para longe.", "Onda Gigante", "Onda varre a frente e cura você."], "pedra": ["Soco Rochoso", "Soco que quebra a armadura.", "Terremoto", "Racha o chão e atordoa em volta."], "sombra": ["Corte Duplo", "Dois cortes, o segundo dói mais.", "Passo Sombrio", "Surge atrás do alvo. 3s sem levar dano."], "sol": ["Palma Solar", "Cega: o inimigo bate mais fraco.", "Aurora Curadora", "Cura muito e queima em volta."], "vento": ["Corte de Vento", "Lâmina de ar que atravessa todos.", "Furacão", "Tornado em você puxa e corta."], "veneno": ["Frasco Tóxico", "Deixa uma poça de veneno.", "Nuvem Pestilenta", "Nuvem enorme que enfraquece."], "lua": ["Lâmina Crescente", "Vai e volta como bumerangue.", "Eclipse", "Tudo em volta para por 3s."], "ferro": ["Martelada", "Golpe em volta que solta faíscas.", "Forja Viva", "8s com mais dano e menos dor."], "espirito": ["Espírito Guia", "Espírito que persegue o alvo.", "Chamado Ancestral", "3 espíritos atiram por 10s."], "sangue": ["Corte Rubro", "Golpe largo que rouba vida.", "Pacto de Sangue", "Gasta 20% da vida: 8s de fúria."], "cristal": ["Estilhaço", "3 lascas de cristal em leque.", "Prisão Cristalina", "Prende o mais forte e solta lascas."], "engrenagem": ["Chave Turbinada", "Choque que deixa lento.", "Torreta Automática", "Torreta que atira por 12s."], "areia": ["Lâminas de Areia", "Dois cortes que deixam lento.", "Tempestade de Areia", "Areia fere em volta e protege você."], "planta": ["Pólen Explosivo", "Semente que explode e atrasa.", "Jardim Encantado", "Jardim que cura você e prende."], "caveira": ["Raio Sombrio", "Raio em linha que quebra a armadura.", "Exército de Ossos", "4 esqueletos lutam por 12s."], "estrela": ["Estrela Cadente", "Estrelas caem sobre o alvo.", "Buraco Negro", "Suga os inimigos e explode."]};
 const H=[
  ['brasa','Tainá','a Guardiã da Brasa','#ff6b35','fogo',0],['geada','Bento','o Escudo de Gelo','#7fd3ff','escudo',0],['folha','Caio','o Arqueiro da Mata','#5fbf4a','dreno',0],
  ['trovao','Rayra','a Mensageira do Trovão','#ffe14d','raio',3],['mare','Nalu','a Senhora das Marés','#2fa4d9','gelo',6],['pedra','Tião','o Punho de Pedra','#c09068','escudo',9],
@@ -516,20 +505,16 @@ frame();if(!still)setInterval(frame,140);return cv}
  let started=false;new IntersectionObserver(e=>{if(e[0].isIntersecting&&!started){started=true;let i=0;const plain=full;const t=setInterval(()=>{
   if(plain[i]==='<'){i=plain.indexOf('>',i)+1}else i++;el.innerHTML=plain.slice(0,i)+(i<plain.length?'<span class="cursor"></span>':'');if(i>=plain.length)clearInterval(t)},38)}},{threshold:.5}).observe(el)})();
 
-// ---- seletor de heróis
-(()=>{const grid=document.getElementById('grid'),big=(()=>{const ph=document.getElementById('bigHero'),c=spr(P+'herois/brasa.png',224,224,8,1.1);c.id='bigHero';ph.replaceWith(c);return c})(),stage=document.getElementById('stage');
- let cur=0,atk=false;
- function show(i){cur=i;const [k,n,t,c,m,noite]=H[i];atk=false;
-  setSheet(big._o,P+'herois/'+k+'.png',8,1.1);
-  stage.style.setProperty('--orb',c);document.getElementById('hN').textContent=n;document.getElementById('hN').style.color=c;document.getElementById('hT').textContent=t;
-  const mg=MAG[m];document.getElementById('hS').innerHTML=`<span class="tag"><span class="ico" style="background-position:${icoPos(mg[1],mg[2],22)}"></span>${mg[0]}</span><span class="tag">${noite?'Libera na noite '+noite:'Herói inicial'}</span>`;
-  grid.querySelectorAll('.hb').forEach((b,j)=>b.classList.toggle('on',j===i));
-  new Image().src=P+'herois/'+k+'-atk.png'}
- function attack(){if(atk)return;atk=true;const k=H[cur][0];setSheet(big._o,P+'herois/'+k+'-atk.png',16,1.1,()=>show(cur))}
- H.forEach(([k,n,t,c,m,noite],i)=>{const b=mk('button','hb'+(noite?' lock':''));b.title=n+', '+t;b.appendChild(thumb(P+'herois/'+k+'.png',224,224));const lb=mk('b');lb.textContent=noite?'NOITE '+noite:n.split(' ')[0].toUpperCase();b.appendChild(lb);b.onclick=()=>{show(i);if(innerWidth<980)stage.scrollIntoView({behavior:'smooth',block:'center'})};grid.appendChild(b)});
- big.onclick=attack;show(0);
- if(!still)setInterval(()=>{if(!atk&&document.visibilityState==='visible'&&Math.random()<.35)attack()},4000);
-})();
+// ---- heróis: grade de cartas; os 9 primeiros aparecem, o resto fica secreto
+(()=>{const box=document.getElementById('heroes'),SHOW=9;
+ H.forEach(([k,n,t,c,m,noite],i)=>{const sec=i>=SHOW,d=mk('div','hc'+(sec?' secret':'')+(noite?'':' ini'));if(!sec)d.style.setProperty('--orb',c);
+  const sp=spr(P+'herois/'+k+'.png',224,224,8,1+(i%3)*.12);const nt=mk('span','nt');nt.textContent=sec?'NOITE ??':(noite?'NOITE '+noite:'INICIAL');
+  const h=mk('h4'),ti=mk('div','ti');
+  if(sec){h.textContent='???';ti.textContent='Descubra no jogo';d.append(nt,sp,h,ti)}
+  else{const pw=POW[k];h.textContent=n;ti.textContent=t;const g=mk('div','pw2');g.innerHTML='<div><b>Poder</b></div><div><b>Especial</b></div>';
+   g.children[0].append(pw[0]);g.children[1].append(pw[2]);g.children[0].title=pw[1];g.children[1].title=pw[3];d.append(nt,sp,h,ti,g);
+   let atk=false;d.onclick=()=>{if(atk)return;atk=true;setSheet(sp._o,P+'herois/'+k+'-atk.png',16,1.1,()=>{setSheet(sp._o,P+'herois/'+k+'.png',8,1.1);atk=false})}}
+  box.appendChild(d)})})();
 
 // ---- magias
 (()=>{const box=document.getElementById('powers');Object.values(MAG).forEach(([n,c,r])=>{const d=mk('div','panel notch pw');d.innerHTML=`<span class="ico" style="background-position:${icoPos(c,r,64)}"></span><b>${n}</b>`;box.appendChild(d)})})();
@@ -556,9 +541,12 @@ frame();if(!still)setInterval(frame,140);return cv}
  ['corposeco','Corpo-Seco','O morto que a terra não quis','Foi tão ruim em vida que nem a terra quis guardar o corpo dele.',108,106],
  ['anhanga','Anhangá','O cervo fantasma de olhos de fogo','Espírito protetor dos animais, que aparece como um veado branco de olhos de fogo.',128,116]];
  const box=document.getElementById('bosses');
- B.forEach(([k,n,s,l,fw,fh])=>{const d=mk('div','panel notch boss reveal');const a=mk('div','arena');a.appendChild(spr(P+'chefes/'+k+'.png',fw,fh,8,.9,Math.round(fw*1.4)));const i=mk('div','info');i.innerHTML=`<h4>${n}</h4><div class="s">${s}</div><p>${l}</p>`;d.append(a,i);box.appendChild(d)});
- const f=mk('div','panel notch boss final reveal');const a=mk('div','arena');a.appendChild(spr(P+'chefes/devorador.png',118,110,8,.9,236));
- const i=mk('div','info');i.innerHTML=`<div class="kick">▸ O DONO DA TORRE</div><h4>O Devorador</h4><p style="font-size:18px;margin-top:8px">A Sombra em pessoa. Come a luz ao redor e cresce no escuro. Dizem que cada monstro da Torre nasceu de um sonho ruim dele.</p><p style="margin-top:12px;color:var(--gold)">Ele espera no topo. Você vai chegar lá?</p>`;
+ const SHOWB=4;
+ B.forEach(([k,n,s,l,fw,fh],idx)=>{const sec=idx>=SHOWB,d=mk('div','panel notch boss reveal'+(sec?' secret':''));const a=mk('div','arena');a.appendChild(spr(P+'chefes/'+k+'.png',fw,fh,8,.9,Math.round(fw*1.4)));const i=mk('div','info');
+  if(sec){i.innerHTML='<h4>???</h4><div class="s">Superchefe secreto</div><p>Uma lenda que ninguém viu de perto. Só quem sobe a Torre descobre quem é.</p>'}else{i.innerHTML=`<h4>${n}</h4><div class="s">${s}</div><p>${l}</p>`}
+  d.append(a,i);box.appendChild(d)});
+ const f=mk('div','panel notch boss final secret reveal');const a=mk('div','arena');a.appendChild(spr(P+'chefes/devorador.png',118,110,8,.9,236));
+ const i=mk('div','info');i.innerHTML=`<div class="kick">▸ O DONO DA TORRE</div><h4>???</h4><p style="font-size:18px;margin-top:8px">Ninguém sabe o nome dele. Ninguém que chegou ao topo voltou para contar como ele é.</p><p style="margin-top:12px;color:var(--gold)">Ele espera no andar 100. Você vai chegar lá?</p>`;
  f.append(a,i);box.appendChild(f)})();
 
 // ---- grupo de amigos
